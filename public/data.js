@@ -36,12 +36,44 @@ window.DS = {
           "purpose": "Text for unavailable / disabled UI."
         },
         {
+          "name": "value",
+          "var": "text-value",
+          "refVar": "gray-800",
+          "hex": "#1E2939",
+          "dark": "#E5E7EB",
+          "purpose": "User-entered field value (Input). Nearest existing primitive to the requested dark-750; high-emphasis but a touch softer than the gray.950 label. Stays constant across all validation states."
+        },
+        {
           "name": "inverse",
           "var": "text-inverse",
           "refVar": "white",
           "hex": "#FFFFFF",
           "dark": "#030712",
           "purpose": "Text on dark / inverse surfaces."
+        },
+        {
+          "name": "error",
+          "var": "text-error",
+          "refVar": "red-700",
+          "hex": "#C10007",
+          "dark": "#FF6467",
+          "purpose": "Inline error / validation text (e.g. form-field helper in an error state)."
+        },
+        {
+          "name": "warning",
+          "var": "text-warning",
+          "refVar": "amber-700",
+          "hex": "#BB4D00",
+          "dark": "#FFB900",
+          "purpose": "Inline warning / caution text."
+        },
+        {
+          "name": "success",
+          "var": "text-success",
+          "refVar": "green-700",
+          "hex": "#008236",
+          "dark": "#05DF72",
+          "purpose": "Inline success / confirmation text."
         }
       ]
     },
@@ -257,6 +289,38 @@ window.DS = {
           "hex": "#7BF1A8",
           "dark": "#008236",
           "purpose": "Positive boundary, strong."
+        },
+        {
+          "name": "information-subtle",
+          "var": "border-information-subtle",
+          "refVar": "blue-100",
+          "hex": "#DBEAFE",
+          "dark": "#1C398E",
+          "purpose": "Information boundary, subtle."
+        },
+        {
+          "name": "information",
+          "var": "border-information",
+          "refVar": "blue-200",
+          "hex": "#BEDBFF",
+          "dark": "#193CB8",
+          "purpose": "Information boundary (default)."
+        },
+        {
+          "name": "information-strong",
+          "var": "border-information-strong",
+          "refVar": "blue-300",
+          "hex": "#8EC5FF",
+          "dark": "#1447E6",
+          "purpose": "Information boundary, strong."
+        },
+        {
+          "name": "focus",
+          "var": "border-focus",
+          "refVar": "blue-700",
+          "hex": "#1447E6",
+          "dark": "#51A2FF",
+          "purpose": "Focused-field border (e.g. input on focus), paired with the focus ring."
         }
       ]
     },

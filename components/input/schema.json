@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Input",
+  "type": "component",
+  "category": "inputs",
+  "description": "Single-line text field with label and helper/validation text. Three sizes, four validation states.",
+  "variants": ["default", "error", "warning", "success"],
+  "sizes": ["sm", "md", "lg"],
+  "states": ["default", "focused", "filled", "error", "warning", "success"],
+  "modes": ["default"],
+  "tokens": {
+    "text": ["text.primary", "text.value", "text.secondary", "text.error", "text.warning", "text.success", "text.disabled"],
+    "background": ["background.default", "background.muted"],
+    "border": ["border.default", "border.focus", "border.negative-strong", "border.warning-strong", "border.positive-strong"],
+    "focus": ["indigo-600"]
+  },
+  "accessibility": {
+    "element": "native <input> with associated <label>",
+    "label": "htmlFor/id association; required renders a visible asterisk",
+    "focusRing": "indigo-600, 2px, 4px offset, via :focus-visible (keyboard focus)",
+    "activeBorder": "border.focus (blue-700) on :focus — distinct from the keyboard ring",
+    "validation": "error sets aria-invalid; helper text linked via aria-describedby",
+    "colorAlone": false
+  },
+  "localization": {},
+  "usage": {
+    "label": true,
+    "helperText": true,
+    "required": true,
+    "leadingIcon": false,
+    "trailingIcon": false
+  },
+  "implementation": {
+    "file": "components/input/input.tsx",
+    "framework": "react",
+    "styling": "tailwind-v4 + class-variance-authority",
+    "dependencies": ["class-variance-authority"],
+    "registryDependencies": ["utils"]
+  },
+  "documentation": "components/input/input.mdx",
+  "relatedComponents": ["button"]
+}

@@ -26,10 +26,34 @@
       "purpose": "Text for unavailable / disabled UI."
     },
     {
+      "name": "value",
+      "ref": "gray.800",
+      "dark": "gray.200",
+      "purpose": "User-entered field value (Input). Nearest existing primitive to the requested dark-750; high-emphasis but a touch softer than the gray.950 label. Stays constant across all validation states."
+    },
+    {
       "name": "inverse",
       "ref": "white",
       "dark": "gray.950",
       "purpose": "Text on dark / inverse surfaces."
+    },
+    {
+      "name": "error",
+      "ref": "red.700",
+      "dark": "red.400",
+      "purpose": "Inline error / validation text (e.g. form-field helper in an error state)."
+    },
+    {
+      "name": "warning",
+      "ref": "amber.700",
+      "dark": "amber.400",
+      "purpose": "Inline warning / caution text."
+    },
+    {
+      "name": "success",
+      "ref": "green.700",
+      "dark": "green.400",
+      "purpose": "Inline success / confirmation text."
     }
   ]
 }

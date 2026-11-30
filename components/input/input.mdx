@@ -1,0 +1,240 @@
+---
+title: Input
+category: component
+status: stable
+component: input
+implementation: components/input/input.tsx
+schema: components/input/schema.json
+description: Single-line text field. Three sizes, six states, label + helper/validation text.
+---
+
+# Input
+
+> Inputs let users enter and edit a single line of text.
+
+An Input pairs a **label**, a **field**, and **helper / validation text** into one
+unit, keeping typography, spacing, border, and focus treatment consistent with the
+rest of the system. It consumes **only semantic tokens** — never raw primitives.
+
+---
+
+## Overview
+
+The Input is structured around two independent properties plus runtime conditions:
+
+| Property | Defines |
+| --- | --- |
+| **Size** | The physical height and density of the field |
+| **State** | The validation condition (default, error, warning, success) |
+
+```
+Input
+├── Size      (sm / md / lg)
+├── State     (default / error / warning / success)
+└── Runtime   (focused · filled — not props)
+```
+
+**Focused** and **Filled** are not props. *Focused* is the CSS `:focus` condition;
+*Filled* simply means the field holds a value. Both render on top of whichever
+`state` is set, so the full Figma matrix of six states is produced from four
+`state` values plus these two runtime conditions.
+
+---
+
+# 1. Anatomy
+
+```
+ Label *                         ← label (text.primary) + optional required *
+ ┌─────────────────────────────┐
+ │ you@example.com             │ ← field: border + value (text.value) / placeholder
+ └─────────────────────────────┘
+ We'll never share your email.   ← helper / validation text (color follows state)
+```
+
+- **Label** — names the field; sits above it, associated via `htmlFor`/`id`.
+- **Field** — the bordered container that accepts input.
+- **Placeholder / value** — placeholder in `text.disabled`; entered value in `text.value`.
+- **Helper text** — neutral guidance below the field (`text.secondary`).
+- **Validation text** — replaces the helper message and takes the state color.
+
+Label stays **above** the field and helper/validation text stays **below** it in
+every state, so vertical rhythm never shifts between states. The component accepts
+long labels and messages — they wrap without breaking the layout.
+
+---
+
+# 2. Sizes
+
+Three sizes, matching the Button height scale so a Size name means the same height
+across components.
+
+| Size | Height | Horizontal padding | Value type | Label type | Helper type |
+| --- | --- | --- | --- | --- | --- |
+| **Small** | 32px | 12px | 14 / 16 | 12 / 16 Medium | 12 / 16 |
+| **Medium** | 40px | 12px | 14 / 16 | 14 / 16 Medium | 12 / 16 |
+| **Large** | 48px | 16px | 16 / 18 | 14 / 16 Medium | 14 / 16 |
+
+```
+Small   → 32px
+Medium  → 40px   (default)
+Large   → 48px
+```
+
+**Vertical rhythm** (constant across sizes):
+
+```
+Label
+  ↕ 6px
+┌─ field ─┐
+└─────────┘
+  ↕ 4px
+Helper / validation text
+```
+
+> **Medium is the default Input size.** Border is **1px** and radius is **8px (LG)**
+> at every size — same as Button.
+
+---
+
+# 3. States
+
+Six states, from four `state` values plus two runtime conditions.
+
+| State | How it's produced | Border | Helper text | Value |
+| --- | --- | --- | --- | --- |
+| **Default** | `state="default"` | `border.default` | `text.secondary` | `text.value` |
+| **Focused** | `:focus` on default | `border.focus` (blue-700) | `text.secondary` | `text.value` |
+| **Filled** | has a value | `border.default` | `text.secondary` | `text.value` |
+| **Error** | `state="error"` | `border.negative-strong` | `text.error` | `text.value` |
+| **Warning** | `state="warning"` | `border.warning-strong` | `text.warning` | `text.value` |
+| **Success** | `state="success"` | `border.positive-strong` | `text.success` | `text.value` |
+
+- **Error** — the value is invalid or failed validation.
+- **Warning** — the value needs attention but is not necessarily invalid.
+- **Success** — the value passed the relevant validation.
+
+> **The value color never changes with validation.** It is always `text.value`
+> (gray-800). Validation is communicated by the **border** and the **helper text**,
+> never by recoloring the user's text red / amber / green.
+
+Password and other validation-specific fields use this **same** Input with the
+appropriate `state` — there is no separate component.
+
+---
+
+# 4. Color usage
+
+Primitive ramps (`gray`, `red`, `amber`, `green`, `blue`) are the raw palette.
+Components consume only the **semantic** roles that reference them.
+
+| Element | Semantic token | Primitive |
+| --- | --- | --- |
+| Label | `text.primary` | gray-950 |
+| Value | `text.value` | gray-800 |
+| Placeholder | `text.disabled` | gray-400 |
+| Helper (default) | `text.secondary` | gray-700 |
+| Helper (error) | `text.error` | red-700 |
+| Helper (warning) | `text.warning` | amber-700 |
+| Helper (success) | `text.success` | green-700 |
+| Border (default / filled) | `border.default` | gray-200 |
+| Border (focused) | `border.focus` | blue-700 |
+| Border (error) | `border.negative-strong` | red-300 |
+| Border (warning) | `border.warning-strong` | amber-300 |
+| Border (success) | `border.positive-strong` | green-300 |
+| Field background | `background.default` | white |
+| Disabled background | `background.muted` | gray-50 |
+
+> `text.value` is the nearest existing primitive (gray-800) to the design's
+> `dark-750`; no gray-750 primitive exists. It is one step softer than the
+> gray-950 label, so the label still reads as the stronger element.
+
+---
+
+# 5. Focus behavior
+
+The Input has **two different** focus treatments. They are not interchangeable.
+
+| Treatment | Token | Trigger | Meaning |
+| --- | --- | --- | --- |
+| **Active border** | `border.focus` (blue-700) | any focus (mouse **or** keyboard) | The field is active and ready for text entry |
+| **Keyboard focus ring** | `indigo-600`, 2px, **4px offset** | **keyboard focus only** (Tab / Shift-Tab / arrows) | The global keyboard-focus indicator |
+
+```
+ Mouse click (pointer focus)        Keyboard Tab (keyboard focus)
+ ┌───────────────────┐              ┌─────────────────────────┐   ← indigo-600 ring (offset 4px)
+ │ you@example.com   │              │  ┌───────────────────┐  │
+ └───────────────────┘              │  │ you@example.com   │  │   ← blue-700 active border
+   blue border only                 │  └───────────────────┘  │
+                                     └─────────────────────────┘
+```
+
+- **Mouse click → blue active border only.** The indigo ring does **not** appear.
+- **Keyboard Tab → blue active border + indigo ring.** They coexist without
+  conflict: the 4px offset places the ring outside the border with a clear gap.
+- The blue active border signals **"ready to type"**; the indigo ring is the
+  **accessibility-required keyboard focus indicator**, shown only when the field is
+  actually reached by keyboard.
+- In a **validation state** the status border (red / amber / green) is **kept on
+  focus** rather than turning blue — the error/warning/success signal is never
+  hidden — while the indigo keyboard ring still appears on keyboard focus.
+
+> **Why this isn't pure `:focus-visible`.** Browsers match `:focus-visible` on a
+> text field for *pointer* focus too (a text field always wants a visible caret
+> target), so a CSS `focus-visible:` ring would also show on click — the doubled
+> indicator we want to avoid. The component instead tracks the last input
+> **modality** (keydown vs pointerdown) and exposes the ring for keyboard focus
+> only. Button can keep `:focus-visible` because non-text controls don't match it on
+> click.
+>
+> The global `indigo-600` focus-ring token is **not** redefined or removed, and no
+> Input-specific focus-ring token is introduced. The blue-700 border is a separate
+> *active* indicator, not a focus ring. Do not confuse keyboard-visible focus with
+> text entry or the presence of a value.
+
+---
+
+# 6. Accessibility
+
+Follows the system's accessibility baseline.
+
+- **Label association** — the `<label>` is linked to the field via `htmlFor`/`id`;
+  pass a `label` (or your own `id` + external label). Always provide a label.
+- **Keyboard navigation** — a native `<input>`; fully reachable and operable by
+  keyboard with no extra wiring.
+- **Visible focus** — the `indigo-600` `:focus-visible` ring stays visible during
+  keyboard navigation and does not rely on color alone (it is an outline with an
+  offset, distinct from the border).
+- **Error & validation messaging** — `state="error"` sets `aria-invalid`; the
+  helper/validation text is linked with `aria-describedby`, so screen readers
+  announce it with the field.
+- **Required & invalid fields** — `required` sets the native attribute and renders a
+  visible `*`; invalid fields expose `aria-invalid`.
+- **Color is never the only signal** — validation is carried by the helper **text**
+  as well as the border color, so it is not conveyed by color alone.
+
+---
+
+# 7. Quick reference
+
+| Property | Small | Medium | Large |
+| --- | --- | --- | --- |
+| Height | 32px | **40px** | 48px |
+| Horizontal padding | 12px | **12px** | 16px |
+| Value type | 14 / 16 | **14 / 16** | 16 / 18 |
+| Label type | 12 / 16 M | **14 / 16 M** | 14 / 16 M |
+| Helper type | 12 / 16 | **12 / 16** | 14 / 16 |
+| Border | 1px | **1px** | 1px |
+| Radius | **8px** | **8px** | **8px** |
+| Label → field gap | 6px | **6px** | 6px |
+| Field → helper gap | 4px | **4px** | 4px |
+
+| State | Border | Helper text |
+| --- | --- | --- |
+| **Default / Filled** | `border.default` | `text.secondary` |
+| **Focused** | `border.focus` (blue-700) | `text.secondary` |
+| **Error** | `border.negative-strong` | `text.error` |
+| **Warning** | `border.warning-strong` | `text.warning` |
+| **Success** | `border.positive-strong` | `text.success` |
+
+> **Value is always `text.value`.** Size sets density; State sets validation;
+> Focused/Filled are runtime conditions on top.

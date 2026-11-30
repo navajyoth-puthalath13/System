@@ -178,7 +178,11 @@
   --text-secondary: var(--gray-700);
   --text-muted: var(--gray-600);
   --text-disabled: var(--gray-400);
+  --text-value: var(--gray-800);
   --text-inverse: var(--white);
+  --text-error: var(--red-700);
+  --text-warning: var(--amber-700);
+  --text-success: var(--green-700);
   /* icon */
   --icon-primary: var(--gray-950);
   --icon-secondary: var(--gray-700);
@@ -207,6 +211,10 @@
   --border-positive-subtle: var(--green-100);
   --border-positive: var(--green-200);
   --border-positive-strong: var(--green-300);
+  --border-information-subtle: var(--blue-100);
+  --border-information: var(--blue-200);
+  --border-information-strong: var(--blue-300);
+  --border-focus: var(--blue-700);
   /* action */
   --action-primary: var(--sky-700);
   --action-primary-hover: var(--sky-800);
@@ -243,7 +251,11 @@
   --text-secondary: var(--gray-300);
   --text-muted: var(--gray-400);
   --text-disabled: var(--gray-600);
+  --text-value: var(--gray-200);
   --text-inverse: var(--gray-950);
+  --text-error: var(--red-400);
+  --text-warning: var(--amber-400);
+  --text-success: var(--green-400);
   /* icon */
   --icon-primary: var(--gray-50);
   --icon-secondary: var(--gray-300);
@@ -272,6 +284,10 @@
   --border-positive-subtle: var(--green-900);
   --border-positive: var(--green-800);
   --border-positive-strong: var(--green-700);
+  --border-information-subtle: var(--blue-900);
+  --border-information: var(--blue-800);
+  --border-information-strong: var(--blue-700);
+  --border-focus: var(--blue-400);
   /* action */
   --action-primary: var(--sky-600);
   --action-primary-hover: var(--sky-700);
@@ -306,7 +322,11 @@
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
   --color-text-disabled: var(--text-disabled);
+  --color-text-value: var(--text-value);
   --color-text-inverse: var(--text-inverse);
+  --color-text-error: var(--text-error);
+  --color-text-warning: var(--text-warning);
+  --color-text-success: var(--text-success);
   --color-icon-primary: var(--icon-primary);
   --color-icon-secondary: var(--icon-secondary);
   --color-icon-muted: var(--icon-muted);
@@ -332,6 +352,10 @@
   --color-border-positive-subtle: var(--border-positive-subtle);
   --color-border-positive: var(--border-positive);
   --color-border-positive-strong: var(--border-positive-strong);
+  --color-border-information-subtle: var(--border-information-subtle);
+  --color-border-information: var(--border-information);
+  --color-border-information-strong: var(--border-information-strong);
+  --color-border-focus: var(--border-focus);
   --color-action-primary: var(--action-primary);
   --color-action-primary-hover: var(--action-primary-hover);
   --color-action-primary-clicked: var(--action-primary-clicked);

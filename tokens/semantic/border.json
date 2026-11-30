@@ -84,6 +84,30 @@
       "ref": "green.300",
       "dark": "green.700",
       "purpose": "Positive boundary, strong."
+    },
+    {
+      "name": "information-subtle",
+      "ref": "blue.100",
+      "dark": "blue.900",
+      "purpose": "Information boundary, subtle."
+    },
+    {
+      "name": "information",
+      "ref": "blue.200",
+      "dark": "blue.800",
+      "purpose": "Information boundary (default)."
+    },
+    {
+      "name": "information-strong",
+      "ref": "blue.300",
+      "dark": "blue.700",
+      "purpose": "Information boundary, strong."
+    },
+    {
+      "name": "focus",
+      "ref": "blue.700",
+      "dark": "blue.400",
+      "purpose": "Focused-field border (e.g. input on focus), paired with the focus ring."
     }
   ]
 }
