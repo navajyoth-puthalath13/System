@@ -25,6 +25,10 @@
       --action-primary: #0069A8; --action-primary-hover: #00598A; --action-primary-soft: #DFF2FE;
       --text-primary: #030712; --text-secondary: #364153; --text-disabled: #99A1AF; --text-inverse: #ffffff;
       --border-strong: #99A1AF; --ds-indigo-600: #4F39F6; --background-light: #F3F4F6; --background-muted: #F9FAFB;
+      /* Input tokens (for component demos) */
+      --border-default: #E5E7EB; --border-focus: #1447E6; --text-value: #1E2939; --background-default: #FFFFFF;
+      --text-error: #C10007; --text-warning: #BB4D00; --text-success: #008236;
+      --border-negative-strong: #FFA2A2; --border-warning-strong: #FFD230; --border-positive-strong: #7BF1A8;
       --shadow-inner: inset 0px 2px 10px 0px rgba(3, 7, 18, 0.18);
       --shadow-xs: 0px 1px 2px 0px rgba(3, 7, 18, 0.10); --shadow-sm: 0px 2px 4px -1px rgba(3, 7, 18, 0.08);
       --radius: 12px; --sidebar-w: 264px; --topbar-h: 60px;
@@ -42,6 +46,10 @@
       --action-primary: #0084D1; --action-primary-hover: #0069A8; --action-primary-soft: #052F4A;
       --text-primary: #F9FAFB; --text-secondary: #D1D5DC; --text-disabled: #4A5565; --text-inverse: #030712;
       --border-strong: #4A5565; --background-light: #101828; --background-muted: #101828;
+      /* Input tokens — derived dark (mirrors src/index.css) */
+      --border-default: #1E2939; --border-focus: #51A2FF; --text-value: #E5E7EB; --background-default: #030712;
+      --text-error: #FF6467; --text-warning: #FFB900; --text-success: #05DF72;
+      --border-negative-strong: #C10007; --border-warning-strong: #BB4D00; --border-positive-strong: #008236;
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; letter-spacing: -0.006em; }
@@ -81,6 +89,10 @@
     nav a.current { color: var(--fg); background: var(--panel-2); }
     nav a.disabled { color: var(--faint); opacity: .6; pointer-events: none; font-style: normal; }
     nav a.disabled .tag { margin-left: auto; font: 500 10px var(--mono); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; }
+    /* status tags — communicate each component's maturity in the sidebar */
+    nav a .tag { margin-left: auto; font: 500 10px var(--mono); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; color: var(--faint); white-space: nowrap; }
+    nav a .tag.stable { border-color: color-mix(in srgb, var(--text-success) 45%, var(--border)); color: var(--text-success); }
+    nav a .tag.test { border-color: color-mix(in srgb, var(--text-warning) 50%, var(--border)); color: var(--text-warning); }
 
     /* ---------------- top bar ---------------- */
     .topbar {
@@ -331,6 +343,80 @@
     .pm-copy { cursor: pointer; border: 0; background: transparent; color: var(--muted); display: inline-flex; padding: 5px; border-radius: 6px; }
     .pm-copy:hover { color: var(--fg); background: var(--panel-2); }
     .pm-copy .lic { width: 15px; height: 15px; }
+
+    /* ---------------- Input showcase ---------------- */
+    #view-input .title { margin-bottom: 6px; }
+    /* status banner — this component is not yet production-ready */
+    .status-banner { display: flex; gap: 11px; align-items: flex-start; padding: 13px 15px; border: 1px solid color-mix(in srgb, var(--text-warning) 45%, var(--border)); background: color-mix(in srgb, var(--text-warning) 8%, var(--panel)); border-radius: 11px; margin: 0 0 30px; }
+    .status-banner .sb-ic { color: var(--text-warning); flex: none; margin-top: 1px; }
+    .status-banner .sb-ic .lic { width: 18px; height: 18px; }
+    .status-banner .sb-t { font-size: 13.5px; font-weight: 600; color: var(--fg); }
+    .status-banner .sb-d { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+    /* input demo field — mirrors components/input/input.tsx, token-for-token */
+    .inp-demo { display: flex; flex-direction: column; width: 100%; max-width: 280px; }
+    .inp-label { font: 500 14px/16px var(--sans); color: var(--text-primary); margin-bottom: 6px; }
+    .inp-field { height: 40px; padding: 0 12px; border: 1px solid var(--border-default); border-radius: 8px; background: var(--background-default); color: var(--text-value); font: 400 14px/16px var(--sans); display: flex; align-items: center; gap: 8px; }
+    .inp-field.ph { color: var(--text-disabled); }
+    .inp-field.sm { height: 32px; }
+    .inp-field.lg { height: 48px; padding: 0 16px; font-size: 16px; line-height: 18px; }
+    .inp-field.focus { border-color: var(--border-focus); }
+    .inp-field.ring { outline: 2px solid var(--ds-indigo-600); outline-offset: 4px; }
+    .inp-field.error { border-color: var(--border-negative-strong); }
+    .inp-field.warning { border-color: var(--border-warning-strong); }
+    .inp-field.success { border-color: var(--border-positive-strong); }
+    .inp-help { margin-top: 4px; font: 400 12px/16px var(--sans); color: var(--text-secondary); }
+    .inp-help.error { color: var(--text-error); }
+    .inp-help.warning { color: var(--text-warning); }
+    .inp-help.success { color: var(--text-success); }
+    .inp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 280px)); gap: 26px 28px; align-items: start; }
+    .inp-cell .inp-state-lbl { font: 500 12px var(--mono); color: var(--faint); margin-bottom: 9px; }
+    .inp-row { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+    /* field embellishments for the use-case demos */
+    .inp-field.disabled { background: var(--background-muted); color: var(--text-disabled); cursor: not-allowed; }
+    .inp-field .inp-ico { display: inline-flex; color: var(--icon-soft-600); flex: none; }
+    .inp-field .inp-ico .lic { width: 16px; height: 16px; }
+    .inp-field .inp-grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .inp-field .inp-link { margin-left: auto; font: 500 13px var(--sans); color: var(--accent-fg); background: none; border: 0; padding: 0; cursor: pointer; }
+    .inp-field .inp-file-btn { font: 500 13px var(--sans); color: var(--text-primary); background: var(--background-muted); border: 1px solid var(--border-default); border-radius: 6px; padding: 3px 10px; flex: none; }
+    .inp-req { color: var(--text-error); margin-left: 2px; }
+    /* ---- real interactive inputs (same look as .inp-field, but live) ---- */
+    .inp-input { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--border-default); border-radius: 8px; background: var(--background-default); color: var(--text-value); font: 400 14px/16px var(--sans); outline: none; transition: border-color .15s ease; }
+    .inp-input::placeholder { color: var(--text-disabled); }
+    .inp-input:focus { border-color: var(--border-focus); }
+    .inp-input:disabled { background: var(--background-muted); color: var(--text-disabled); cursor: not-allowed; }
+    .inp-input.err { border-color: var(--border-negative-strong); }
+    .inp-input.is-kbd:focus { outline: 2px solid var(--ds-indigo-600); outline-offset: 4px; }
+    /* affix box: leading icon or trailing action shares the field border */
+    .inp-affix { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--border-default); border-radius: 8px; background: var(--background-default); transition: border-color .15s ease; }
+    .inp-affix:focus-within { border-color: var(--border-focus); }
+    .inp-affix.is-kbd:focus-within { outline: 2px solid var(--ds-indigo-600); outline-offset: 4px; }
+    .inp-affix input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-value); font: 400 14px/16px var(--sans); }
+    .inp-affix input::placeholder { color: var(--text-disabled); }
+    .inp-affix .inp-ico { display: inline-flex; color: var(--icon-soft-600); flex: none; }
+    .inp-affix .inp-ico .lic { width: 16px; height: 16px; }
+    .inp-search-row { display: flex; gap: 10px; align-items: center; }
+    .inp-search-row .inp-affix { flex: 1; }
+    .inp-eye { margin-left: auto; background: none; border: 0; padding: 0; cursor: pointer; color: var(--icon-soft-600); display: inline-flex; align-items: center; }
+    .inp-eye:hover { color: var(--text-secondary); }
+    .inp-eye .lic { width: 18px; height: 18px; }
+    .inp-label.is-disabled { color: var(--text-disabled); }
+    .inp-label.lbl-err { color: var(--text-error); }
+    /* file control — one box reading "Choose file <name>", opens the picker */
+    .inp-file { width: 100%; display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 12px; border: 1px solid var(--border-default); border-radius: 8px; background: var(--background-default); font: 400 14px/16px var(--sans); cursor: pointer; outline: none; transition: border-color .15s ease; }
+    .inp-file:hover { border-color: var(--border-strong); }
+    .inp-file:focus { border-color: var(--border-focus); }
+    .inp-file.is-kbd:focus { outline: 2px solid var(--ds-indigo-600); outline-offset: 4px; }
+    .inp-file .inp-file-lead { color: var(--text-primary); font-weight: 500; flex: none; }
+    .inp-file .inp-file-name { color: var(--text-secondary); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* use-case example cards */
+    .ex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .ex-card { border: 1px solid var(--border); border-radius: 12px; padding: 20px; background: var(--panel); }
+    .ex-card .ex-h { font: 600 14px var(--sans); color: var(--fg); letter-spacing: -0.01em; margin-bottom: 3px; }
+    .ex-card .ex-d { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-bottom: 16px; }
+    .ex-card.ex-full { grid-column: 1 / -1; }
+    .ex-code { margin-top: 14px; font: 400 12px var(--mono); color: var(--muted); background: var(--panel-2); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; overflow-x: auto; white-space: nowrap; }
+    .ex-form-actions { display: flex; gap: 10px; margin-top: 20px; }
+    @media (max-width: 640px) { .inp-grid { grid-template-columns: 1fr; } .ex-grid { grid-template-columns: 1fr; } }
 
     /* source showcase (Figma / references) — its own full-height tab */
     #view-source { padding: 0; }
@@ -606,7 +692,7 @@
     </main>
 
     <main id="view-button" hidden>
-      <div class="eyebrow">Components / Atoms</div>
+      <div class="eyebrow">Components</div>
       <h1 class="title">Button</h1>
       <p class="btn-desc">Buttons allow users to perform an action or make a decision.</p>
 
@@ -614,6 +700,27 @@
 
       <nav class="page-nav">
         <a class="pn prev" data-view="foundation" href="#foundation"><small>← Previous</small><b>Foundation</b></a>
+        <a class="pn next" data-view="input" href="#input"><small>Next →</small><b>Input</b></a>
+      </nav>
+    </main>
+
+    <main id="view-input" hidden>
+      <div class="eyebrow">Components</div>
+      <h1 class="title">Input</h1>
+      <p class="btn-desc">Inputs let users enter and edit a single line of text — label, field, and helper / validation text as one unit.</p>
+
+      <div class="status-banner" role="status">
+        <span class="sb-ic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+        <div>
+          <div class="sb-t">Under test — not production-ready</div>
+          <div class="sb-d">This is the first regular component in the build roadmap. It's implemented and documented, but its accessibility and interaction behavior are still under review in Storybook. Expect changes before it's marked stable.</div>
+        </div>
+      </div>
+
+      <div id="input-content"></div>
+
+      <nav class="page-nav">
+        <a class="pn prev" data-view="button" href="#button"><small>← Previous</small><b>Button</b></a>
       </nav>
     </main>
 
@@ -783,7 +890,11 @@
       e.preventDefault();
       showView(a.dataset.view);
     });
-    showView(location.hash.slice(1) || "colors");
+    // Capture the requested view BEFORE this first routing call — component views
+    // (button, input) aren't registered yet, so a #input deep-link would fall back
+    // to colors here and reset the hash. We re-apply INITIAL_VIEW once they exist.
+    const INITIAL_VIEW = location.hash.slice(1);
+    showView(INITIAL_VIEW || "colors");
 
     const ordered = [...DS.semanticGroups].sort((a, b) => (ORDER.indexOf(a.group)<0?99:ORDER.indexOf(a.group)) - (ORDER.indexOf(b.group)<0?99:ORDER.indexOf(b.group)));
     for (const g of ordered) {
@@ -826,13 +937,24 @@
     }
     content.appendChild(psec);
 
-    // ---- Components / Atoms group ----
-    nav.appendChild(el(`<div class="grp">Components / Atoms</div>`));
+    // ---- Components group ----
+    nav.appendChild(el(`<div class="grp">Components</div>`));
     const buttonLink = el(`<a href="#button">Button</a>`);
     nav.appendChild(buttonLink);
     views.button = document.getElementById("view-button");
     vlinks.button = buttonLink;
     buttonLink.addEventListener("click", (e) => { e.preventDefault(); showView("button"); });
+
+    const inputLink = el(`<a href="#input">Input<span class="tag test">Under test</span></a>`);
+    nav.appendChild(inputLink);
+    views.input = document.getElementById("view-input");
+    vlinks.input = inputLink;
+    inputLink.addEventListener("click", (e) => { e.preventDefault(); showView("input"); });
+
+    // Build roadmap — planned, not yet built. Shown so visitors see what's coming.
+    for (const name of ["Label", "Card", "Prompt Input", "AI Response", "Response Feedback Controls"]) {
+      nav.appendChild(el(`<a class="disabled" aria-disabled="true">${name}<span class="tag">Planned</span></a>`));
+    }
 
     // ---- Button showcase ----
     const LI = {
@@ -931,7 +1053,135 @@
         if (cp) { const code = cp.parentElement.querySelector("code"); if (code) copy(code.textContent.trim(), "Copied"); }
       });
     }
-    showView(location.hash.slice(1) || "colors");
+
+    // ---- Input showcase (same structure as Button: hero · install · usage · examples) ----
+    const ic = document.getElementById("input-content");
+    if (ic) {
+      const REG_URL_I = location.origin + "/registry/input.json";
+      const hlI = (code) => code.replace(
+        /("[^"]*")|(<\/?[A-Za-z][\w.-]*|\/?>)|(\b(?:import|from|export|default|function|return|const|let|var|new)\b)|([A-Za-z_$][\w$]*)/g,
+        (m, str, tag, kw, id) => {
+          const e = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          if (str) return `<span class="c-str">${e(str)}</span>`;
+          if (tag) return `<span class="c-tag">${e(tag)}</span>`;
+          if (kw) return `<span class="c-kw">${kw}</span>`;
+          if (id) return `<span class="c-id">${id}</span>`;
+          return e(m);
+        }
+      );
+      // demo markup — REAL interactive inputs (type, focus, toggle, pick a file).
+      const searchSvg = `<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;
+      // Lucide eye / eye-off for the password reveal toggle
+      const eyeSvg = `<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>`;
+      const eyeOffSvg = `<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>`;
+      const D = {
+        basic: `<div class="inp-demo"><input class="inp-input" type="text" placeholder="Enter text" aria-label="Basic input" /></div>`,
+        field: `<div class="inp-demo"><label class="inp-label">Username</label><input class="inp-input" type="text" placeholder="Enter your username" /><div class="inp-help">Choose a unique username for your account.</div></div>`,
+        password: `<div class="inp-demo"><label class="inp-label">Password</label><div class="inp-affix"><input type="password" value="password123" aria-label="Password" /><button class="inp-eye" type="button" data-pwd-toggle aria-label="Show password">${eyeSvg}</button></div></div>`,
+        search: `<div class="inp-demo" style="max-width:420px"><div class="inp-search-row"><div class="inp-affix"><span class="inp-ico">${searchSvg}</span><input type="search" placeholder="Search…" aria-label="Search" /></div><button class="btn btn-md btn-primary" type="button" data-search-btn>Search</button></div></div>`,
+        file: `<div class="inp-demo"><label class="inp-label">Picture</label><div class="inp-file" data-file-trigger role="button" tabindex="0" aria-label="Choose file"><span class="inp-file-lead">Choose file</span><span class="inp-file-name">No file chosen</span></div><input type="file" hidden data-file-input accept="image/*" /><div class="inp-help">Select a picture to upload.</div></div>`,
+        required: `<div class="inp-demo"><label class="inp-label">Required Field<span class="inp-req">*</span></label><input class="inp-input" type="text" placeholder="This field is required" required aria-label="Required field" /><div class="inp-help">This field must be filled out.</div></div>`,
+        invalid: `<div class="inp-demo"><label class="inp-label">Invalid Input</label><input class="inp-input err" type="text" value="Error" aria-invalid="true" /><div class="inp-help error">This field contains validation errors.</div></div>`,
+        disabled: `<div class="inp-demo"><label class="inp-label is-disabled">Email</label><input class="inp-input" type="email" placeholder="Email" disabled /><div class="inp-help">This field is currently disabled.</div></div>`,
+        group: `<form data-demo-form style="max-width:420px"><div class="inp-demo" style="max-width:none;margin-bottom:18px"><label class="inp-label">Name</label><input class="inp-input" type="text" value="Jordan Lee" /></div><div class="inp-demo" style="max-width:none"><label class="inp-label">Email</label><input class="inp-input" type="email" placeholder="name@example.com" /><div class="inp-help">We'll send updates to this address.</div></div><div style="display:flex;gap:10px;margin-top:20px"><button class="btn btn-md btn-neutral" type="reset">Reset</button><button class="btn btn-md btn-primary" type="submit">Submit</button></div></form>`,
+      };
+
+      // ---- Preview / Code hero (Field — Username) ----
+      const heroCode = hlI([
+        '<Input',
+        '  label="Username"',
+        '  placeholder="Enter your username"',
+        '  helperText="Choose a unique username for your account."',
+        '/>',
+      ].join("\n"));
+      ic.appendChild(el(`<div class="pc">
+        <div class="pc-tabs"><button class="pc-tab active" data-pc="preview">Preview</button><button class="pc-tab" data-pc="code">Code</button></div>
+        <div class="pc-body"><div class="pc-preview">${D.field}</div><div class="pc-code" hidden><pre><code>${heroCode}</code></pre></div></div>
+      </div>`));
+
+      // ---- Installation ----
+      ic.appendChild(el(`<section class="block bt-sec"><h2>Installation</h2>
+        <div class="pm">
+          <div class="pm-tabs"><button class="pm-tab active" data-pm="pnpm">pnpm</button><button class="pm-tab" data-pm="npm">npm</button><button class="pm-tab" data-pm="yarn">yarn</button><button class="pm-tab" data-pm="bun">bun</button></div>
+          <div class="pm-cmd"><code>pnpm dlx shadcn@latest add ${REG_URL_I}</code><button class="pm-copy" title="Copy">${ICONS.copy}</button></div>
+        </div></section>`));
+
+      // ---- Usage ----
+      const usageI = hlI(`import { Input } from "@/components/ui/input";\n\nexport function Demo() {\n  return <Input label="Email" placeholder="name@example.com" />;\n}`);
+      ic.appendChild(el(`<section class="block bt-sec"><h2>Usage</h2><div class="pc-body pc-standalone"><button class="pm-copy code-copy" title="Copy">${ICONS.copy}</button><pre><code>${usageI}</code></pre></div></section>`));
+
+      // ---- Examples (each with its own Preview / Code tabs) ----
+      ic.appendChild(el(`<section class="block bt-sec"><h2>Examples</h2></section>`));
+      const exampleI = (title, desc, previewHtml, codeStr) => ic.appendChild(el(`<section class="block ex-block"><h3 class="ty-h">${title}</h3>${desc ? `<p class="sub">${desc}</p>` : ""}<div class="pc"><div class="pc-tabs"><button class="pc-tab active" data-pc="preview">Preview</button><button class="pc-tab" data-pc="code">Code</button></div><div class="pc-body"><div class="pc-preview">${previewHtml}</div><div class="pc-code" hidden><pre><code>${hlI(codeStr)}</code></pre></div></div></div></section>`));
+
+      exampleI("Basic", "A lone input with just a placeholder — no label. Use it where the surrounding UI already names the field; it carries an aria-label for screen readers.", D.basic, `<Input placeholder="Enter text" aria-label="Search" />`);
+      exampleI("Field", "The standard form field: a label above the box and a helper line under it.", D.field, `<Input label="Username" placeholder="Enter your username" helperText="Choose a unique username for your account." />`);
+      exampleI("Field group", "Several fields with our Button component in a form. Reset clears both fields; Submit only calls preventDefault.", D.group,
+        ['<form>', '  <Input label="Name" defaultValue="Jordan Lee" />', '  <Input label="Email" helperText="We\'ll send updates to this address." />', '  <Button type="reset" variant="neutral">Reset</Button>', '  <Button type="submit">Submit</Button>', '</form>'].join("\n"));
+      exampleI("Disabled", "A non-interactive field. The label fades to the disabled text color to match.", D.disabled, `<Input label="Email" disabled helperText="This field is currently disabled." />`);
+      exampleI("Invalid", 'state="error" sets aria-invalid and colors the border + message.', D.invalid, `<Input label="Invalid Input" state="error" helperText="This field contains validation errors." />`);
+      exampleI("Password", 'type="password" with a Lucide eye toggle to reveal or hide the value.', D.password, `<Input type="password" label="Password" />`);
+      exampleI("File", 'type="file" — Choose file opens the picker and the chosen name shows.', D.file, `<Input type="file" label="Picture" />`);
+      exampleI("Search", 'type="search" paired with a Button.', D.search, `<Input type="search" placeholder="Search…" />  <Button>Search</Button>`);
+      exampleI("Required", "Marked required. Blur it while empty and it turns red until you fill it in.", D.required, `<Input label="Required Field" placeholder="This field is required" required />`);
+
+      // ---- tab + copy interactions (mirrors the Button showcase) ----
+      const PI = { pnpm: "pnpm dlx", npm: "npx", yarn: "yarn dlx", bun: "bunx" };
+      ic.addEventListener("click", (e) => {
+        const pcTab = e.target.closest(".pc-tab");
+        if (pcTab) { const pc = pcTab.closest(".pc"); pc.querySelectorAll(".pc-tab").forEach((x) => x.classList.toggle("active", x === pcTab)); const w = pcTab.dataset.pc; pc.querySelector(".pc-preview").hidden = w !== "preview"; pc.querySelector(".pc-code").hidden = w !== "code"; return; }
+        const pmTab = e.target.closest(".pm-tab");
+        if (pmTab) { const pm = pmTab.closest(".pm"); pm.querySelectorAll(".pm-tab").forEach((x) => x.classList.toggle("active", x === pmTab)); pm.querySelector("code").textContent = `${PI[pmTab.dataset.pm]} shadcn@latest add ${REG_URL_I}`; return; }
+        const cp = e.target.closest(".pm-copy");
+        if (cp) { const code = cp.parentElement.querySelector("code"); if (code) { copy(code.textContent.trim(), "Copied"); return; } }
+        // password reveal — Lucide eye / eye-off toggle
+        const pt = e.target.closest("[data-pwd-toggle]");
+        if (pt) { const inp = pt.parentElement.querySelector("input"); const show = inp.type === "password"; inp.type = show ? "text" : "password"; pt.innerHTML = show ? eyeOffSvg : eyeSvg; pt.setAttribute("aria-label", show ? "Hide password" : "Show password"); return; }
+        // file picker — open the native dialog (lets you browse folders)
+        const ft = e.target.closest("[data-file-trigger]");
+        if (ft) { ft.parentElement.querySelector("[data-file-input]").click(); return; }
+      });
+
+      // file box is keyboard-operable (Enter / Space open the picker)
+      ic.addEventListener("keydown", (e) => {
+        const ft = e.target.closest("[data-file-trigger]");
+        if (ft && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ft.parentElement.querySelector("[data-file-input]").click(); }
+      });
+
+      // file selection → show the chosen file's name
+      ic.addEventListener("change", (e) => {
+        const fi = e.target.closest("[data-file-input]");
+        if (!fi) return;
+        const name = fi.files && fi.files[0] ? fi.files[0].name : "No file chosen";
+        const label = fi.parentElement.querySelector(".inp-file-name");
+        if (label) { label.textContent = name; label.style.color = fi.files && fi.files[0] ? "var(--text-value)" : "var(--text-secondary)"; }
+      });
+
+      // demo form: Submit shouldn't navigate; Reset clears natively
+      ic.addEventListener("submit", (e) => { if (e.target.closest("[data-demo-form]")) e.preventDefault(); });
+
+      // keyboard-only focus ring (mirrors the component's modality logic)
+      let kbd = false;
+      window.addEventListener("keydown", (e) => { if (!e.metaKey && !e.altKey && !e.ctrlKey) kbd = true; }, true);
+      window.addEventListener("pointerdown", () => { kbd = false; }, true);
+      const focusBox = (t) => t.classList.contains("inp-affix") ? t : (t.closest(".inp-affix") || t);
+      ic.addEventListener("focusin", (e) => { const t = e.target.closest(".inp-input, .inp-file, .inp-affix input"); if (!t) return; focusBox(t).classList.toggle("is-kbd", kbd); });
+      ic.addEventListener("focusout", (e) => {
+        const t = e.target.closest(".inp-input, .inp-file, .inp-affix input"); if (!t) return;
+        focusBox(t).classList.remove("is-kbd");
+        // required field: blur while empty → turn red
+        const r = e.target.closest(".inp-input[required]");
+        if (r && !r.value.trim()) { const d = r.closest(".inp-demo"); r.classList.add("err"); d.querySelector(".inp-label")?.classList.add("lbl-err"); d.querySelector(".inp-help")?.classList.add("error"); }
+      });
+      // required field: clear the red state as soon as it has a value
+      ic.addEventListener("input", (e) => {
+        const r = e.target.closest(".inp-input[required]"); if (!r || !r.value.trim()) return;
+        const d = r.closest(".inp-demo"); r.classList.remove("err"); d.querySelector(".inp-label")?.classList.remove("lbl-err"); d.querySelector(".inp-help")?.classList.remove("error");
+      });
+    }
+
+    // Re-apply the deep-linked view now that component views (button, input) exist.
+    showView(INITIAL_VIEW || "colors");
 
     // ---- Typography showcase (reads window.TYPE) ----
     const TYPE = window.TYPE || { weights: [], headings: [], paragraphs: [] };
@@ -1033,7 +1283,8 @@
       { group: "Documentation", label: "Colors", view: "colors", icon: "doc" },
       { group: "Documentation", label: "Typography", view: "typography", icon: "doc" },
       { group: "Documentation", label: "Foundation", view: "foundation", icon: "doc" },
-      { group: "Components / Atoms", label: "Button", view: "button", icon: "comp" },
+      { group: "Components", label: "Button", view: "button", icon: "comp" },
+      { group: "Components", label: "Input", view: "input", icon: "comp" },
     ];
     const cmdk = document.getElementById("cmdk");
     const cmdkInput = document.getElementById("cmdk-input");

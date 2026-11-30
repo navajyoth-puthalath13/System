@@ -52,6 +52,58 @@
           "indigo-600"
         ]
       }
+    },
+    {
+      "name": "Input",
+      "id": "input",
+      "category": "inputs",
+      "implementation": "components/input/input.tsx",
+      "documentation": "components/input/input.mdx",
+      "schema": "components/input/schema.json",
+      "variants": [
+        "default",
+        "error",
+        "warning",
+        "success"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "default",
+        "focused",
+        "filled",
+        "error",
+        "warning",
+        "success"
+      ],
+      "tokens": {
+        "text": [
+          "text.primary",
+          "text.value",
+          "text.secondary",
+          "text.error",
+          "text.warning",
+          "text.success",
+          "text.disabled"
+        ],
+        "background": [
+          "background.default",
+          "background.muted"
+        ],
+        "border": [
+          "border.default",
+          "border.focus",
+          "border.negative-strong",
+          "border.warning-strong",
+          "border.positive-strong"
+        ],
+        "focus": [
+          "indigo-600"
+        ]
+      }
     }
   ]
 }
