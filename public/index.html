@@ -952,7 +952,7 @@
     inputLink.addEventListener("click", (e) => { e.preventDefault(); showView("input"); });
 
     // Build roadmap — planned, not yet built. Shown so visitors see what's coming.
-    for (const name of ["Label", "Card", "Prompt Input", "AI Response", "Response Feedback Controls"]) {
+    for (const name of ["Icon Button", "Textarea", "Label", "Checkbox", "Radio Group", "Switch", "Select", "Card", "Badge", "Separator"]) {
       nav.appendChild(el(`<a class="disabled" aria-disabled="true">${name}<span class="tag">Planned</span></a>`));
     }
 
