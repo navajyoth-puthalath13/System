@@ -54,6 +54,52 @@
       }
     },
     {
+      "name": "Checkbox",
+      "id": "checkbox",
+      "category": "inputs",
+      "implementation": "components/checkbox/checkbox.tsx",
+      "documentation": "components/checkbox/checkbox.mdx",
+      "schema": "components/checkbox/schema.json",
+      "variants": [
+        "default",
+        "error"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "default",
+        "checked",
+        "indeterminate",
+        "focused",
+        "disabled",
+        "error"
+      ],
+      "tokens": {
+        "background": [
+          "background.muted"
+        ],
+        "border": [
+          "border.subtle",
+          "border.default",
+          "border.negative-strong"
+        ],
+        "action": [
+          "action.primary",
+          "action.primary-soft"
+        ],
+        "text": [
+          "text.primary",
+          "text.inverse",
+          "text.disabled",
+          "text.error"
+        ],
+        "focus": [
+          "indigo-600"
+        ]
+      }
+    },
+    {
       "name": "Input",
       "id": "input",
       "category": "inputs",

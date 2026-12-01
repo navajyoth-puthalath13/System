@@ -12,8 +12,7 @@ const COMPONENTS: { name: string; desc: string; status: Status }[] = [
   { name: "Button", desc: "Primary actions and decisions.", status: "stable" },
   { name: "Input", desc: "Single-line text entry with label and validation.", status: "test" },
   { name: "Textarea", desc: "Multi-line text entry with label, counter, and validation.", status: "test" },
-  { name: "Label", desc: "Accessible identification for form controls.", status: "planned" },
-  { name: "Checkbox", desc: "Selectable options and settings.", status: "planned" },
+  { name: "Checkbox", desc: "Selectable options, settings, and indeterminate parents.", status: "test" },
   { name: "Radio Group", desc: "Choose one option from a set.", status: "planned" },
   { name: "Switch", desc: "Toggle settings on or off.", status: "planned" },
   { name: "Select", desc: "Choose from a list of options.", status: "planned" },
@@ -83,7 +82,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "The component roadmap — built (Button, Input, Textarea) and planned (Label, Checkbox, Radio Group, Switch, Select, Card, Badge, Separator). Mirrors the registry docs sidebar.",
+          "The component roadmap — built (Button, Input, Textarea, Checkbox) and planned (Radio Group, Switch, Select, Card, Badge, Separator). Mirrors the registry docs sidebar.",
       },
     },
   },
