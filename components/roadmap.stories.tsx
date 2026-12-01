@@ -25,7 +25,7 @@ const COMPONENTS: { name: string; desc: string; status: Status }[] = [
 
 const BADGE: Record<Status, { label: string; color: string; border: string }> = {
   stable: { label: "Stable", color: "var(--text-success)", border: "var(--border-positive-strong)" },
-  test: { label: "Under test", color: "var(--text-warning)", border: "var(--border-warning-strong)" },
+  test: { label: "Under review", color: "var(--text-warning)", border: "var(--border-warning-strong)" },
   planned: { label: "Planned", color: "var(--text-muted)", border: "var(--border-default)" },
 };
 

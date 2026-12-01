@@ -712,8 +712,8 @@
       <div class="status-banner" role="status">
         <span class="sb-ic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
         <div>
-          <div class="sb-t">Under test — not production-ready</div>
-          <div class="sb-d">This is the first regular component in the build roadmap. It's implemented and documented, but its accessibility and interaction behavior are still under review in Storybook. Expect changes before it's marked stable.</div>
+          <div class="sb-t">Under review — improvements needed</div>
+          <div class="sb-d">Initial testing is complete. We're refining the component's accessibility and interaction behavior before release.</div>
         </div>
       </div>
 
@@ -945,7 +945,7 @@
     vlinks.button = buttonLink;
     buttonLink.addEventListener("click", (e) => { e.preventDefault(); showView("button"); });
 
-    const inputLink = el(`<a href="#input">Input<span class="tag test">Under test</span></a>`);
+    const inputLink = el(`<a href="#input">Input<span class="tag test">Under review</span></a>`);
     nav.appendChild(inputLink);
     views.input = document.getElementById("view-input");
     vlinks.input = inputLink;
