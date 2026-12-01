@@ -1042,7 +1042,7 @@
     checkboxLink.addEventListener("click", (e) => { e.preventDefault(); showView("checkbox"); });
 
     // Build roadmap — planned, not yet built. Shown so visitors see what's coming.
-    for (const name of ["Label", "Radio Group", "Switch", "Select", "Card", "Badge", "Separator"]) {
+    for (const name of ["Radio Group", "Switch", "Select", "Card", "Badge", "Separator"]) {
       nav.appendChild(el(`<a class="disabled" aria-disabled="true">${name}<span class="tag">Planned</span></a>`));
     }
 
