@@ -104,6 +104,57 @@
           "indigo-600"
         ]
       }
+    },
+    {
+      "name": "Textarea",
+      "id": "textarea",
+      "category": "inputs",
+      "implementation": "components/textarea/textarea.tsx",
+      "documentation": "components/textarea/textarea.mdx",
+      "schema": "components/textarea/schema.json",
+      "variants": [
+        "default",
+        "error",
+        "warning",
+        "success"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "default",
+        "focused",
+        "filled",
+        "error",
+        "warning",
+        "success",
+        "disabled"
+      ],
+      "tokens": {
+        "text": [
+          "text.primary",
+          "text.value",
+          "text.secondary",
+          "text.error",
+          "text.warning",
+          "text.success",
+          "text.disabled"
+        ],
+        "background": [
+          "background.default",
+          "background.muted"
+        ],
+        "border": [
+          "border.default",
+          "border.focus",
+          "border.negative-strong",
+          "border.warning-strong",
+          "border.positive-strong"
+        ],
+        "focus": [
+          "indigo-600"
+        ]
+      }
     }
   ]
 }

@@ -11,8 +11,7 @@ type Status = "stable" | "test" | "planned";
 const COMPONENTS: { name: string; desc: string; status: Status }[] = [
   { name: "Button", desc: "Primary actions and decisions.", status: "stable" },
   { name: "Input", desc: "Single-line text entry with label and validation.", status: "test" },
-  { name: "Icon Button", desc: "Reusable icon-based actions such as close, copy, and send.", status: "planned" },
-  { name: "Textarea", desc: "Multi-line text entry; essential for AI prompts.", status: "planned" },
+  { name: "Textarea", desc: "Multi-line text entry with label, counter, and validation.", status: "test" },
   { name: "Label", desc: "Accessible identification for form controls.", status: "planned" },
   { name: "Checkbox", desc: "Selectable options and settings.", status: "planned" },
   { name: "Radio Group", desc: "Choose one option from a set.", status: "planned" },
@@ -25,7 +24,7 @@ const COMPONENTS: { name: string; desc: string; status: Status }[] = [
 
 const BADGE: Record<Status, { label: string; color: string; border: string }> = {
   stable: { label: "Stable", color: "var(--text-success)", border: "var(--border-positive-strong)" },
-  test: { label: "Under test", color: "var(--text-warning)", border: "var(--border-warning-strong)" },
+  test: { label: "Under review", color: "var(--text-warning)", border: "var(--border-warning-strong)" },
   planned: { label: "Planned", color: "var(--text-muted)", border: "var(--border-default)" },
 };
 
@@ -84,7 +83,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "The component roadmap — built (Button, Input) and planned (Icon Button, Textarea, Label, Checkbox, Radio Group, Switch, Select, Card, Badge, Separator). Mirrors the registry docs sidebar.",
+          "The component roadmap — built (Button, Input, Textarea) and planned (Label, Checkbox, Radio Group, Switch, Select, Card, Badge, Separator). Mirrors the registry docs sidebar.",
       },
     },
   },

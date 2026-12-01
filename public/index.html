@@ -408,6 +408,21 @@
     .inp-file.is-kbd:focus { outline: 2px solid var(--ds-indigo-600); outline-offset: 4px; }
     .inp-file .inp-file-lead { color: var(--text-primary); font-weight: 500; flex: none; }
     .inp-file .inp-file-name { color: var(--text-secondary); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* textarea — multi-line field; reuses the Input color system. Box holds the
+       border + counter; the <textarea> inside is borderless so focus-within paints it. */
+    .ta-demo { display: flex; flex-direction: column; width: 100%; max-width: 320px; }
+    .ta-box { position: relative; width: 100%; border: 1px solid var(--border-default); border-radius: 8px; background: var(--background-default); transition: border-color .15s ease; }
+    .ta-box:focus-within, .ta-box.is-focus { border-color: var(--border-focus); }
+    .ta-box.is-kbd:focus-within { outline: 2px solid var(--ds-indigo-600); outline-offset: 4px; }
+    .ta-box.error { border-color: var(--border-negative-strong); }
+    .ta-box.warning { border-color: var(--border-warning-strong); }
+    .ta-box.success { border-color: var(--border-positive-strong); }
+    .ta-box.is-disabled { background: var(--background-muted); }
+    .ta-box textarea { display: block; width: 100%; min-height: 96px; resize: vertical; box-sizing: border-box; border: 0; outline: 0; background: transparent; color: var(--text-value); font: 400 14px/18px var(--sans); padding: 12px 12px 28px 16px; }
+    .ta-box textarea::placeholder { color: var(--text-disabled); }
+    .ta-box textarea:disabled { color: var(--text-disabled); cursor: not-allowed; resize: none; }
+    .ta-count { position: absolute; right: 12px; bottom: 10px; font: 400 12px/16px var(--sans); color: var(--text-secondary); font-variant-numeric: tabular-nums; pointer-events: none; }
+    .ta-count.is-disabled { color: var(--text-disabled); }
     /* use-case example cards */
     .ex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .ex-card { border: 1px solid var(--border); border-radius: 12px; padding: 20px; background: var(--panel); }
@@ -712,8 +727,8 @@
       <div class="status-banner" role="status">
         <span class="sb-ic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
         <div>
-          <div class="sb-t">Under test — not production-ready</div>
-          <div class="sb-d">This is the first regular component in the build roadmap. It's implemented and documented, but its accessibility and interaction behavior are still under review in Storybook. Expect changes before it's marked stable.</div>
+          <div class="sb-t">Under review — improvements needed</div>
+          <div class="sb-d">Initial testing is complete. We're refining the component's accessibility and interaction behavior before release.</div>
         </div>
       </div>
 
@@ -721,6 +736,27 @@
 
       <nav class="page-nav">
         <a class="pn prev" data-view="button" href="#button"><small>← Previous</small><b>Button</b></a>
+        <a class="pn next" data-view="textarea" href="#textarea"><small>Next →</small><b>Textarea</b></a>
+      </nav>
+    </main>
+
+    <main id="view-textarea" hidden>
+      <div class="eyebrow">Components</div>
+      <h1 class="title">Textarea</h1>
+      <p class="btn-desc">Textareas let users enter and edit multiple lines of text — label, box, character counter, and helper / validation text as one unit. It reuses the Input color system.</p>
+
+      <div class="status-banner" role="status">
+        <span class="sb-ic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+        <div>
+          <div class="sb-t">Under review — improvements needed</div>
+          <div class="sb-d">Initial testing is complete. We're refining the component's accessibility and interaction behavior before release.</div>
+        </div>
+      </div>
+
+      <div id="textarea-content"></div>
+
+      <nav class="page-nav">
+        <a class="pn prev" data-view="input" href="#input"><small>← Previous</small><b>Input</b></a>
       </nav>
     </main>
 
@@ -945,14 +981,20 @@
     vlinks.button = buttonLink;
     buttonLink.addEventListener("click", (e) => { e.preventDefault(); showView("button"); });
 
-    const inputLink = el(`<a href="#input">Input<span class="tag test">Under test</span></a>`);
+    const inputLink = el(`<a href="#input">Input<span class="tag test">Under review</span></a>`);
     nav.appendChild(inputLink);
     views.input = document.getElementById("view-input");
     vlinks.input = inputLink;
     inputLink.addEventListener("click", (e) => { e.preventDefault(); showView("input"); });
 
+    const textareaLink = el(`<a href="#textarea">Textarea<span class="tag test">Under review</span></a>`);
+    nav.appendChild(textareaLink);
+    views.textarea = document.getElementById("view-textarea");
+    vlinks.textarea = textareaLink;
+    textareaLink.addEventListener("click", (e) => { e.preventDefault(); showView("textarea"); });
+
     // Build roadmap — planned, not yet built. Shown so visitors see what's coming.
-    for (const name of ["Icon Button", "Textarea", "Label", "Checkbox", "Radio Group", "Switch", "Select", "Card", "Badge", "Separator"]) {
+    for (const name of ["Label", "Checkbox", "Radio Group", "Switch", "Select", "Card", "Badge", "Separator"]) {
       nav.appendChild(el(`<a class="disabled" aria-disabled="true">${name}<span class="tag">Planned</span></a>`));
     }
 
@@ -1180,7 +1222,145 @@
       });
     }
 
-    // Re-apply the deep-linked view now that component views (button, input) exist.
+    // ---- Textarea showcase (same structure as Input: hero · install · usage · examples) ----
+    const tc = document.getElementById("textarea-content");
+    if (tc) {
+      const REG_URL_TA = location.origin + "/registry/textarea.json";
+      const MAX = 500;
+      const hlT = (code) => code.replace(
+        /("[^"]*")|(<\/?[A-Za-z][\w.-]*|\/?>)|(\b(?:import|from|export|default|function|return|const|let|var|new)\b)|([A-Za-z_$][\w$]*)/g,
+        (m, str, tag, kw, id) => {
+          const e = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          if (str) return `<span class="c-str">${e(str)}</span>`;
+          if (tag) return `<span class="c-tag">${e(tag)}</span>`;
+          if (kw) return `<span class="c-kw">${kw}</span>`;
+          if (id) return `<span class="c-id">${id}</span>`;
+          return e(m);
+        }
+      );
+      // build one REAL interactive textarea demo (type → counter updates live).
+      const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const taField = (o = {}) => {
+        const boxCls = ["ta-box"];
+        if (o.state) boxCls.push(o.state);
+        if (o.focus) boxCls.push("is-focus");
+        if (o.disabled) boxCls.push("is-disabled");
+        const val = o.value || "";
+        const len = val.length;
+        const req = o.required ? `<span class="inp-req">*</span>` : "";
+        const lblCls = "inp-label" + (o.disabled ? " is-disabled" : "") + (o.state === "error" ? " lbl-err" : "");
+        const helpCls = "inp-help" + (o.helpState ? " " + o.helpState : "");
+        const label = o.label ? `<label class="${lblCls}">${esc(o.label)}${req}</label>` : "";
+        const help = o.help ? `<div class="${helpCls}">${esc(o.help)}</div>` : "";
+        const dis = o.disabled ? " disabled" : "";
+        const ph = o.ph ? ` placeholder="${esc(o.ph)}"` : "";
+        const reqAttr = o.required ? " required" : "";
+        const countCls = "ta-count" + (o.disabled ? " is-disabled" : "");
+        return `<div class="ta-demo">${label}<div class="${boxCls.join(" ")}"><textarea maxlength="${MAX}"${ph}${dis}${reqAttr} aria-label="${esc(o.label || "Textarea")}">${esc(val)}</textarea><span class="${countCls}">${len}/${MAX}</span></div>${help}</div>`;
+      };
+
+      // ---- Preview / Code hero (Description field) ----
+      const heroCodeT = hlT([
+        "<Textarea",
+        '  label="Description"',
+        '  placeholder="Enter a description…"',
+        '  helperText="Informational text"',
+        "/>",
+      ].join("\n"));
+      tc.appendChild(el(`<div class="pc">
+        <div class="pc-tabs"><button class="pc-tab active" data-pc="preview">Preview</button><button class="pc-tab" data-pc="code">Code</button></div>
+        <div class="pc-body"><div class="pc-preview">${taField({ label: "Description", ph: "Enter a description…", help: "Informational text" })}</div><div class="pc-code" hidden><pre><code>${heroCodeT}</code></pre></div></div>
+      </div>`));
+
+      // ---- Installation ----
+      tc.appendChild(el(`<section class="block bt-sec"><h2>Installation</h2>
+        <div class="pm">
+          <div class="pm-tabs"><button class="pm-tab active" data-pm="pnpm">pnpm</button><button class="pm-tab" data-pm="npm">npm</button><button class="pm-tab" data-pm="yarn">yarn</button><button class="pm-tab" data-pm="bun">bun</button></div>
+          <div class="pm-cmd"><code>pnpm dlx shadcn@latest add ${REG_URL_TA}</code><button class="pm-copy" title="Copy">${ICONS.copy}</button></div>
+        </div></section>`));
+
+      // ---- Usage ----
+      const usageT = hlT(`import { Textarea } from "@/components/ui/textarea";\n\nexport function Demo() {\n  return <Textarea label="Description" placeholder="Enter a description…" />;\n}`);
+      tc.appendChild(el(`<section class="block bt-sec"><h2>Usage</h2><div class="pc-body pc-standalone"><button class="pm-copy code-copy" title="Copy">${ICONS.copy}</button><pre><code>${usageT}</code></pre></div></section>`));
+
+      // ---- Examples ----
+      tc.appendChild(el(`<section class="block bt-sec"><h2>Examples</h2></section>`));
+      const exampleT = (title, desc, previewHtml, codeStr) => tc.appendChild(el(`<section class="block ex-block"><h3 class="ty-h">${title}</h3>${desc ? `<p class="sub">${desc}</p>` : ""}<div class="pc"><div class="pc-tabs"><button class="pc-tab active" data-pc="preview">Preview</button><button class="pc-tab" data-pc="code">Code</button></div><div class="pc-body"><div class="pc-preview">${previewHtml}</div><div class="pc-code" hidden><pre><code>${hlT(codeStr)}</code></pre></div></div></div></section>`));
+
+      // all seven states at a glance — matches the Figma reference row
+      const statesGrid = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px">${[
+        taField({ label: "Default", ph: "Enter a description…", help: "Informational text" }),
+        taField({ label: "Focused", focus: true, help: "Informational text" }),
+        taField({ label: "Filled", value: "inputed some text on the box", help: "Informational text" }),
+        taField({ label: "Error", value: "inputed some text on the box", state: "error", help: "Informational text", helpState: "error" }),
+        taField({ label: "Warning", value: "inputed some text on the box", state: "warning", help: "Informational text", helpState: "warning" }),
+        taField({ label: "Success", value: "inputed some text on the box", state: "success", help: "Informational text", helpState: "success" }),
+        taField({ label: "Disabled", value: "inputed some text on the box", disabled: true, help: "Informational text" }),
+      ].join("")}</div>`;
+      exampleT("States", "The seven states: Default, Focused, Filled, Error, Warning, Success, and Disabled. The value stays text-value in every state — validation changes the border and the informational text, never the value.", statesGrid,
+        ['<Textarea label="Default" placeholder="Enter a description…" helperText="Informational text" />', '<Textarea label="Error" state="error" helperText="Informational text" />', '<Textarea label="Warning" state="warning" helperText="Informational text" />', '<Textarea label="Success" state="success" helperText="Informational text" />', '<Textarea label="Disabled" disabled helperText="Informational text" />'].join("\n"));
+
+      exampleT("Default", "A multi-line box with a label, placeholder, and the live character counter inside the bottom-right. Type to watch it count.", taField({ label: "Description", ph: "Enter a description…", help: "Informational text" }),
+        `<Textarea label="Description" placeholder="Enter a description…" helperText="Informational text" />`);
+
+      exampleT("Filled", "With a value. The counter reflects the current length; the border stays neutral.", taField({ label: "Bio", value: "Product designer, coffee enthusiast, and amateur photographer.", help: "Informational text" }),
+        `<Textarea label="Bio" defaultValue="Product designer, coffee enthusiast…" />`);
+
+      exampleT("Error", 'state="error" sets aria-invalid and colors the border + message. The entered text itself stays text-value.', taField({ label: "Description", value: "inputed some text on the box", state: "error", help: "Something needs fixing.", helpState: "error" }),
+        `<Textarea label="Description" state="error" helperText="Something needs fixing." />`);
+
+      exampleT("Warning", 'state="warning" — distinct from error; the value needs attention but is not invalid.', taField({ label: "Description", value: "inputed some text on the box", state: "warning", help: "This looks incomplete.", helpState: "warning" }),
+        `<Textarea label="Description" state="warning" helperText="This looks incomplete." />`);
+
+      exampleT("Success", 'state="success" confirms the value passed validation.', taField({ label: "Description", value: "inputed some text on the box", state: "success", help: "Looks good.", helpState: "success" }),
+        `<Textarea label="Description" state="success" helperText="Looks good." />`);
+
+      exampleT("Disabled", "Non-interactive. The whole unit — label, box, counter, helper — fades to the disabled color, and the value is preserved.", taField({ label: "Description", value: "inputed some text on the box", disabled: true, help: "This field is currently disabled." }),
+        `<Textarea label="Description" disabled helperText="This field is currently disabled." />`);
+
+      exampleT("Required", "Marked required. Blur it while empty and it turns red until you fill it in.", taField({ label: "Feedback", ph: "Tell us what you think…", required: true, help: "This field must be filled out." }),
+        `<Textarea label="Feedback" placeholder="Tell us what you think…" required />`);
+
+      // ---- tab + copy interactions (mirrors the Input showcase) ----
+      const PT = { pnpm: "pnpm dlx", npm: "npx", yarn: "yarn dlx", bun: "bunx" };
+      tc.addEventListener("click", (e) => {
+        const pcTab = e.target.closest(".pc-tab");
+        if (pcTab) { const pc = pcTab.closest(".pc"); pc.querySelectorAll(".pc-tab").forEach((x) => x.classList.toggle("active", x === pcTab)); const w = pcTab.dataset.pc; pc.querySelector(".pc-preview").hidden = w !== "preview"; pc.querySelector(".pc-code").hidden = w !== "code"; return; }
+        const pmTab = e.target.closest(".pm-tab");
+        if (pmTab) { const pm = pmTab.closest(".pm"); pm.querySelectorAll(".pm-tab").forEach((x) => x.classList.toggle("active", x === pmTab)); pm.querySelector("code").textContent = `${PT[pmTab.dataset.pm]} shadcn@latest add ${REG_URL_TA}`; return; }
+        const cp = e.target.closest(".pm-copy");
+        if (cp) { const code = cp.parentElement.querySelector("code"); if (code) copy(code.textContent.trim(), "Copied"); }
+      });
+
+      // live character counter
+      tc.addEventListener("input", (e) => {
+        const ta = e.target.closest(".ta-box textarea"); if (!ta) return;
+        const c = ta.parentElement.querySelector(".ta-count");
+        if (c) c.textContent = `${ta.value.length}/${MAX}`;
+        // required field: clear the red state once it has a value
+        if (ta.required && ta.value.trim()) {
+          const box = ta.closest(".ta-box"), d = ta.closest(".ta-demo");
+          box.classList.remove("error"); d.querySelector(".inp-label")?.classList.remove("lbl-err"); d.querySelector(".inp-help")?.classList.remove("error");
+        }
+      });
+
+      // keyboard-only focus ring (mirrors the component's modality logic)
+      let kbdT = false;
+      window.addEventListener("keydown", (e) => { if (!e.metaKey && !e.altKey && !e.ctrlKey) kbdT = true; }, true);
+      window.addEventListener("pointerdown", () => { kbdT = false; }, true);
+      tc.addEventListener("focusin", (e) => { const box = e.target.closest(".ta-box"); if (box) box.classList.toggle("is-kbd", kbdT); });
+      tc.addEventListener("focusout", (e) => {
+        const ta = e.target.closest(".ta-box textarea"); if (!ta) return;
+        const box = ta.closest(".ta-box"); box.classList.remove("is-kbd");
+        // required field: blur while empty → turn red
+        if (ta.required && !ta.value.trim()) {
+          const d = ta.closest(".ta-demo");
+          box.classList.add("error"); d.querySelector(".inp-label")?.classList.add("lbl-err"); d.querySelector(".inp-help")?.classList.add("error");
+        }
+      });
+    }
+
+    // Re-apply the deep-linked view now that component views (button, input, textarea) exist.
     showView(INITIAL_VIEW || "colors");
 
     // ---- Typography showcase (reads window.TYPE) ----
@@ -1285,6 +1465,7 @@
       { group: "Documentation", label: "Foundation", view: "foundation", icon: "doc" },
       { group: "Components", label: "Button", view: "button", icon: "comp" },
       { group: "Components", label: "Input", view: "input", icon: "comp" },
+      { group: "Components", label: "Textarea", view: "textarea", icon: "comp" },
     ];
     const cmdk = document.getElementById("cmdk");
     const cmdkInput = document.getElementById("cmdk-input");
