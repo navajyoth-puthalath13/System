@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Textarea",
+  "type": "component",
+  "category": "inputs",
+  "description": "Multi-line text field with label, character counter, and helper/validation text. Four validation states; reuses the Input color system.",
+  "variants": ["default", "error", "warning", "success"],
+  "sizes": ["md"],
+  "states": ["default", "focused", "filled", "error", "warning", "success", "disabled"],
+  "modes": ["default"],
+  "tokens": {
+    "text": ["text.primary", "text.value", "text.secondary", "text.error", "text.warning", "text.success", "text.disabled"],
+    "background": ["background.default", "background.muted"],
+    "border": ["border.default", "border.focus", "border.negative-strong", "border.warning-strong", "border.positive-strong"],
+    "focus": ["indigo-600"]
+  },
+  "accessibility": {
+    "element": "native <textarea> with associated <label>",
+    "label": "htmlFor/id association; required renders a visible asterisk",
+    "focusRing": "indigo-600, 2px, 4px offset, keyboard focus only (JS modality)",
+    "activeBorder": "border.focus (blue-700) on focus — distinct from the keyboard ring",
+    "validation": "error sets aria-invalid; helper text + counter linked via aria-describedby",
+    "counter": "character count aria-hidden; the max is enforced natively via maxLength",
+    "colorAlone": false
+  },
+  "localization": {},
+  "usage": {
+    "label": true,
+    "helperText": true,
+    "required": true,
+    "characterCounter": true,
+    "maxLength": 500,
+    "leadingIcon": false,
+    "trailingIcon": false
+  },
+  "implementation": {
+    "file": "components/textarea/textarea.tsx",
+    "framework": "react",
+    "styling": "tailwind-v4 + class-variance-authority",
+    "dependencies": ["class-variance-authority"],
+    "registryDependencies": ["utils"]
+  },
+  "documentation": "components/textarea/textarea.mdx",
+  "relatedComponents": ["input", "button"]
+}

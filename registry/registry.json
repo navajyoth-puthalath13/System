@@ -3,9 +3,9 @@
   "description": "Structured, machine-readable map of the design system. Source of relationships for future MCP / RAG layers.",
   "generated": true,
   "counts": {
-    "components": 2,
+    "components": 3,
     "tokenFiles": 11,
-    "docs": 11,
+    "docs": 12,
     "schemas": 3
   },
   "components": [
@@ -87,6 +87,57 @@
         "error",
         "warning",
         "success"
+      ],
+      "tokens": {
+        "text": [
+          "text.primary",
+          "text.value",
+          "text.secondary",
+          "text.error",
+          "text.warning",
+          "text.success",
+          "text.disabled"
+        ],
+        "background": [
+          "background.default",
+          "background.muted"
+        ],
+        "border": [
+          "border.default",
+          "border.focus",
+          "border.negative-strong",
+          "border.warning-strong",
+          "border.positive-strong"
+        ],
+        "focus": [
+          "indigo-600"
+        ]
+      }
+    },
+    {
+      "name": "Textarea",
+      "id": "textarea",
+      "category": "inputs",
+      "implementation": "components/textarea/textarea.tsx",
+      "documentation": "components/textarea/textarea.mdx",
+      "schema": "components/textarea/schema.json",
+      "variants": [
+        "default",
+        "error",
+        "warning",
+        "success"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "default",
+        "focused",
+        "filled",
+        "error",
+        "warning",
+        "success",
+        "disabled"
       ],
       "tokens": {
         "text": [
@@ -276,6 +327,16 @@
       "implementation": "components/input/input.tsx",
       "schema": "components/input/schema.json",
       "description": "Single-line text field. Three sizes, six states, label + helper/validation text."
+    },
+    {
+      "path": "components/textarea/textarea.mdx",
+      "title": "Textarea",
+      "category": "component",
+      "status": "review",
+      "component": "textarea",
+      "implementation": "components/textarea/textarea.tsx",
+      "schema": "components/textarea/schema.json",
+      "description": "Multi-line text field. Label, text box, character counter, helper/validation text. Four states, reuses the Input color system."
     }
   ],
   "schemas": [

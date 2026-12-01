@@ -1,0 +1,208 @@
+---
+title: Textarea
+category: component
+status: review
+component: textarea
+implementation: components/textarea/textarea.tsx
+schema: components/textarea/schema.json
+description: Multi-line text field. Label, text box, character counter, helper/validation text. Four states, reuses the Input color system.
+---
+
+# Textarea
+
+> Textareas let users enter and edit multiple lines of text.
+
+A Textarea pairs a **label**, a **multi-line box**, a **character counter**, and
+**helper / validation text** into one unit. It reuses the **Input color system
+verbatim** — the same border, focus, validation, and disabled tokens — so a field
+reads the same whether it is single-line (Input) or multi-line (Textarea). It
+consumes **only semantic tokens**, never raw primitives.
+
+---
+
+## Overview
+
+The Textarea is driven by one property plus runtime conditions:
+
+| Property | Defines |
+| --- | --- |
+| **State** | The validation condition (default, error, warning, success) |
+
+```
+Textarea
+├── State     (default / error / warning / success)
+└── Runtime   (focused · filled · disabled — not state values)
+```
+
+**Focused**, **Filled** and **Disabled** are not `state` values. *Focused* is the
+focus condition, *Filled* means the box holds a value, *Disabled* is the `disabled`
+attribute. Each renders on top of whichever `state` is set, so the full matrix of
+**seven** states is produced from four `state` values plus these three runtime
+conditions.
+
+---
+
+# 1. Anatomy
+
+```
+ Description                       ← label (text.primary) + optional required *
+ ┌─────────────────────────────┐
+ │ Enter a description…         │ ← box: border + value (text.value) / placeholder
+ │                              │
+ │                      0/500   │ ← character counter (inside, bottom-right)
+ └─────────────────────────────┘
+ Informational text               ← helper / validation text (color follows state)
+```
+
+- **Label** — names the field; sits above the box, associated via `htmlFor`/`id`.
+- **Box** — the bordered container that accepts multi-line input; text starts top-left.
+- **Character counter** — `current/max`, positioned inside the box at the bottom-right;
+  it never overlaps entered text (the text column reserves bottom space for it).
+- **Helper / informational text** — guidance below the box (`text.secondary`), replaced
+  by the validation message in a validation state (takes the state color).
+
+The label stays **above** and the informational text stays **below** in every state,
+so vertical rhythm never shifts between states.
+
+---
+
+# 2. Dimensions, spacing & counter
+
+A single size, matching the Figma spec and reusing the Input radius and border.
+
+| Property | Value |
+| --- | ---: |
+| Width | Fill container |
+| Min height | 96px |
+| Border | 1px |
+| Corner radius | 8px (LG) |
+| Text alignment | Left, top |
+| Top padding | 12px |
+| Left padding | 16px |
+| Right padding | 12px |
+| Bottom padding | reserved for the counter (text clears it) |
+| Label → box spacing | 8px |
+| Box → informational-text spacing | 4px |
+| Max character count | 500 (default) |
+| Initial counter | 0/500 |
+| Counter position | Bottom-right, inside the box |
+
+> **The box is vertically resizable** (`resize-y`) and grows from the 96px minimum.
+> The counter stays pinned to the bottom-right as the box grows, and the max is
+> enforced natively via `maxLength` so the value can never exceed it.
+
+---
+
+# 3. States
+
+Seven states, from four `state` values plus three runtime conditions.
+
+| State | How it's produced | Border | Helper text | Value |
+| --- | --- | --- | --- | --- |
+| **Default** | `state="default"` | `border.default` | `text.secondary` | `text.value` |
+| **Focused** | focus on default | `border.focus` (blue-700) | `text.secondary` | `text.value` |
+| **Filled** | has a value | `border.default` | `text.secondary` | `text.value` |
+| **Error** | `state="error"` | `border.negative-strong` | `text.error` | `text.value` |
+| **Warning** | `state="warning"` | `border.warning-strong` | `text.warning` | `text.value` |
+| **Success** | `state="success"` | `border.positive-strong` | `text.success` | `text.value` |
+| **Disabled** | `disabled` | `border.default` | `text.disabled` | `text.disabled` |
+
+- **Error** — the value is invalid or failed validation.
+- **Warning** — the value needs attention but is not necessarily invalid.
+- **Success** — the value passed the relevant validation.
+- **Disabled** — the whole unit (label, box, counter, helper) fades to the disabled
+  treatment; text entry is prevented and the existing value is preserved.
+
+> **The value color never changes with validation.** It is always `text.value`
+> (gray-800). Validation is communicated by the **border** and the **helper text**,
+> never by recoloring the user's text.
+
+---
+
+# 4. Color usage — reused from Input
+
+The Textarea introduces **no new tokens**. Every color is the Input role.
+
+| Element | Semantic token | Primitive |
+| --- | --- | --- |
+| Label | `text.primary` | gray-950 |
+| Value | `text.value` | gray-800 |
+| Placeholder | `text.disabled` | gray-400 |
+| Counter | `text.secondary` | gray-700 |
+| Helper (default) | `text.secondary` | gray-700 |
+| Helper (error) | `text.error` | red-700 |
+| Helper (warning) | `text.warning` | amber-700 |
+| Helper (success) | `text.success` | green-700 |
+| Border (default / filled) | `border.default` | gray-200 |
+| Border (focused) | `border.focus` | blue-700 |
+| Border (error) | `border.negative-strong` | red-300 |
+| Border (warning) | `border.warning-strong` | amber-300 |
+| Border (success) | `border.positive-strong` | green-300 |
+| Box background | `background.default` | white |
+| Disabled background | `background.muted` | gray-50 |
+| Keyboard focus ring | `indigo-600` | indigo-600 |
+
+---
+
+# 5. Focus behavior
+
+Identical to Input — **two different** focus treatments, not interchangeable.
+
+| Treatment | Token | Trigger | Meaning |
+| --- | --- | --- | --- |
+| **Active border** | `border.focus` (blue-700) | any focus (mouse **or** keyboard) | The box is active and ready for text entry |
+| **Keyboard focus ring** | `indigo-600`, 2px, **4px offset** | **keyboard focus only** (Tab / Shift-Tab) | The global keyboard-focus indicator |
+
+- **Mouse click → blue active border only.** The indigo ring does **not** appear.
+- **Keyboard Tab → blue active border + indigo ring**, with a 4px gap between them.
+- In a **validation state** the status border (red / amber / green) is **kept on
+  focus** rather than turning blue — the signal is never hidden — while the indigo
+  keyboard ring still appears on keyboard focus.
+
+> Modality is tracked in JS (keydown vs pointerdown), not `:focus-visible`, for the
+> same reason as Input: browsers match `:focus-visible` on a text control for pointer
+> focus too, which would double the indicator on click. The shared tracker exposes
+> the ring for keyboard focus only.
+
+---
+
+# 6. Accessibility
+
+- **Label association** — the `<label>` is linked to the box via `htmlFor`/`id`.
+- **Keyboard navigation** — a native `<textarea>`; fully reachable and operable.
+- **Visible focus** — the `indigo-600` ring stays visible during keyboard navigation
+  and is an outline with an offset, distinct from the border (not color-alone).
+- **Error & validation messaging** — `state="error"` sets `aria-invalid`; the
+  helper/validation text and counter are linked with `aria-describedby`.
+- **Character counter** — `aria-hidden` (decorative) with the limit enforced via the
+  native `maxLength`, so assistive tech is not spammed on every keystroke.
+- **Disabled** — the native `disabled` attribute removes it from the tab order and
+  prevents editing while preserving the value.
+
+---
+
+# 7. Quick reference
+
+| Property | Value |
+| --- | --- |
+| Min height | 96px |
+| Padding (T / L / R) | 12 / 16 / 12 px |
+| Border | 1px |
+| Radius | 8px |
+| Label → box gap | 8px |
+| Box → helper gap | 4px |
+| Max length | 500 (default) |
+| Counter | `current/max`, inside bottom-right |
+
+| State | Border | Helper text |
+| --- | --- | --- |
+| **Default / Filled** | `border.default` | `text.secondary` |
+| **Focused** | `border.focus` (blue-700) | `text.secondary` |
+| **Error** | `border.negative-strong` | `text.error` |
+| **Warning** | `border.warning-strong` | `text.warning` |
+| **Success** | `border.positive-strong` | `text.success` |
+| **Disabled** | `border.default` | `text.disabled` |
+
+> **Value is always `text.value`.** State sets validation; Focused / Filled /
+> Disabled are runtime conditions on top. No new tokens — the Input color system is
+> reused verbatim.
