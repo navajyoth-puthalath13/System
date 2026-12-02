@@ -1,0 +1,221 @@
+---
+title: Checkbox
+category: component
+status: review
+component: checkbox
+implementation: components/checkbox/checkbox.tsx
+schema: components/checkbox/schema.json
+description: Native 20×20 checkbox with optional label. Selection, focus, disabled, and an error flag on one native input.
+---
+
+# Checkbox
+
+> Checkboxes let users select one or more options, or toggle a single setting on or off.
+
+A Checkbox pairs a **native `<input type="checkbox">`** with an optional **label**.
+Selection (checked / indeterminate), focus, disabled, and an **error** validation flag
+all combine on the one native control — there is no custom interaction and no separate
+component per state. It consumes **only semantic tokens** and introduces **no new tokens**.
+
+---
+
+## Overview
+
+The Checkbox has a single property plus native + runtime conditions:
+
+| Property | Defines |
+| --- | --- |
+| **error** | The validation condition (default or error) |
+
+```
+Checkbox
+├── error     (default / error)          ← the only style prop
+└── native    (checked · indeterminate · disabled · focus)
+```
+
+**Checked**, **Indeterminate**, **Disabled** and **Focused** are not props you style
+around — they are the native checkbox's own states. `error` is the one extra flag,
+mirroring the Input/`state="error"` convention (border + `aria-invalid`, nothing else).
+
+---
+
+## 1. Anatomy
+
+```
+ ┌────┐
+ │ ✓  │  Accept terms and conditions
+ └────┘
+  20px   ↕ 12px gap        ← label (text.primary, 16/18)
+  box
+```
+
+- **Box** — the 20×20 native checkbox; shows the fill, border, checkmark / bar and focus ring.
+- **Checkmark** — a white (`text.inverse`) check, shown only when checked.
+- **Bar** — a white horizontal indicator, shown only when indeterminate.
+- **Label** — optional text beside the box; clicking it toggles the checkbox.
+
+The box and label are vertically centered. The 20×20 value is the **visual box**, not the
+whole interaction target (the wrapping `<label>` extends the hit area across the text).
+
+---
+
+## 2. Size
+
+A single size — the Checkbox does not take size variants.
+
+| Property | Value |
+| --- | ---: |
+| Box width | 20px |
+| Box height | 20px |
+| Border | 1px |
+| Corner radius | 6px (radius-sm) |
+| Box → label gap | 12px |
+
+> The 6px corner radius is the system's established small-control radius
+> (`--radius-sm` = `calc(--radius − 4px)` = 6px); border width is 1px, the same as every
+> other bordered control. Neither is a new value.
+
+---
+
+## 3. Typography
+
+| Element | Size / line height | Token |
+| --- | --- | --- |
+| Label | 16 / 18 | existing 16/18 body scale |
+
+The label reuses the existing **16 / 18** type scale (the same step as Button/Input `lg`).
+The font weight is the design system's existing default — the Checkbox does **not** define a
+Checkbox-specific weight.
+
+---
+
+## 4. Spacing
+
+Built on the existing **4px** spacing foundation:
+
+| Gap | Value | Step |
+| --- | ---: | --- |
+| Box → label | 12px | `gap-3` (3 × 4px) |
+
+No arbitrary spacing is introduced.
+
+---
+
+## 5. Border & color tokens
+
+Every color is an existing semantic token — **no new tokens, no primitives consumed directly.**
+
+| Element / state | Semantic token | Resolves to |
+| --- | --- | --- |
+| Default background | `background.muted` | gray-50 |
+| Default border | `border.subtle` | gray-100 |
+| Checked / indeterminate fill | `action.primary` | sky-700 |
+| Checked / indeterminate border | `action.primary` | sky-700 |
+| Checkmark / bar | `text.inverse` | white |
+| Focused border | `action.primary` | sky-700 |
+| Keyboard focus ring | `indigo-600` | indigo-600 |
+| Error border | `border.negative-strong` | red-300 |
+| Disabled (unchecked) background | `background.muted` | gray-50 |
+| Disabled (unchecked) border | `border.default` | gray-200 |
+| Disabled (selected) fill / border | `action.primary-soft` | sky-100 |
+| Label | `text.primary` | gray-950 |
+| Disabled label | `text.disabled` | gray-400 |
+| Required asterisk | `text.error` | red-700 |
+
+> **"Gray 50" → `background.muted`**, **"Border Soft 100" → `border.subtle`**,
+> **"Action Primary" → `action.primary`**, **"Border Negative 300" → `border.negative-strong`**.
+> These are the existing semantic tokens whose primitives match the named values; no color
+> was substituted or duplicated.
+
+---
+
+## 6. Visual states
+
+Six states, all from the native control plus the `error` flag.
+
+| State | How it's produced | Fill | Border | Indicator |
+| --- | --- | --- | --- | --- |
+| **Default** (unchecked) | — | `background.muted` | `border.subtle` | none |
+| **Checked** | `checked` | `action.primary` | `action.primary` | white check |
+| **Indeterminate** | `indeterminate` | `action.primary` | `action.primary` | white bar |
+| **Focused** | keyboard focus | — | `action.primary` | + indigo-600 ring |
+| **Error** | `error` | — | `border.negative-strong` | none |
+| **Disabled** | `disabled` | muted / primary-soft | `border.default` / primary-soft | greyed |
+
+- **Focused** is distinct from **Checked**: focus adds the primary border + indigo ring but
+  no fill; a checked box is filled.
+- **Error** is the invalid, unchecked state — a red border and `aria-invalid`, no fill and no
+  custom error icon.
+- **Disabled** applies to the whole control; the value (checked / indeterminate) is preserved
+  and selected boxes fade to `action.primary-soft` (the system's disabled-primary treatment).
+
+> **Error icon treatment:** the Figma reference image was not available when this was built,
+> so the error state is implemented as the spec's text describes — **border only
+> (`border.negative-strong`), no fill, no checkmark, no invented error icon**. If the Figma
+> shows a different error indicator, this is the point to revisit.
+
+---
+
+## 7. Component API
+
+A thin wrapper over the native input — all standard checkbox props pass through.
+
+| Prop | Type | Notes |
+| --- | --- | --- |
+| `label` | `string` | Optional text beside the box; clicking it toggles. |
+| `checked` | `boolean` | Controlled checked state (native). |
+| `defaultChecked` | `boolean` | Uncontrolled initial state (native). |
+| `indeterminate` | `boolean` | Sets the native `element.indeterminate` property. |
+| `error` | `boolean` | Red border + `aria-invalid`. |
+| `required` | `boolean` | Native attribute + visible asterisk. |
+| `disabled` | `boolean` | Native, non-interactive. |
+| `name` / `value` | `string` | Native form fields. |
+| `onChange` | `(e) => void` | Native change handler. |
+| `...props` | native input attrs | Everything else is forwarded. |
+
+`ref` forwards to the underlying `<input>`. `className` merges onto the box via `cn`.
+
+---
+
+## 8. Accessibility
+
+- **Native semantics** — a real `<input type="checkbox">`, so checked / mixed state and
+  keyboard operation (Space to toggle) come for free. Indeterminate sets the native property,
+  which exposes the ARIA `mixed` state.
+- **Label association** — the box is wrapped in a `<label>` with `htmlFor`/`id`; clicking the
+  label toggles the box. Provide a `label` (or an `aria-label` for a standalone box).
+- **Visible focus** — the `indigo-600` ring (outline with a 4px offset) shows on keyboard
+  focus via `:focus-visible`; it is not conveyed by color alone.
+- **Validation** — `error` sets `aria-invalid`; pair it with a visible message in your form.
+- **Disabled** — the native `disabled` attribute removes it from the tab order while
+  preserving its value.
+
+---
+
+## 9. Usage guidelines
+
+- Use a Checkbox for independent on/off options or multi-select lists. For a single choice from
+  several, use a radio group; for an instant-effect setting, consider a switch.
+- Always give a visible label (or an `aria-label`). Keep labels affirmative so the checked
+  meaning is clear.
+- Use **indeterminate** only for a parent that summarizes a mixed set of child checkboxes —
+  never as a third user-selectable value.
+- Reserve **error** for validation (e.g. a required agreement); pair it with a message.
+- Don't restyle the box with arbitrary colors, radii, or sizes — the single size and the
+  semantic tokens are the system.
+
+---
+
+## 10. Implementation details
+
+- **File** — `components/checkbox/checkbox.tsx`; built with React 19, TypeScript, Tailwind v4
+  and CVA, exactly like Button and Input.
+- **One native control** — selection, focus and disabled are the native input's own states;
+  only `error` is a CVA variant. The checkmark and bar are overlaid SVGs toggled by the
+  `peer-checked` / `peer-indeterminate` selectors.
+- **Focus** — uses `:focus-visible` (not the JS modality tracker Input needs): a checkbox is a
+  non-text control, so browsers don't match `:focus-visible` on a mouse click — the ring is
+  keyboard-only, the same approach Button uses.
+- **Indeterminate** — set imperatively in an effect (`element.indeterminate = …`) because it is
+  a DOM property, not an attribute.
+- **Tokens only** — no new tokens; `registry/tokens.json` is unchanged by this component.
