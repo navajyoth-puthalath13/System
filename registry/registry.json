@@ -3,9 +3,9 @@
   "description": "Structured, machine-readable map of the design system. Source of relationships for future MCP / RAG layers.",
   "generated": true,
   "counts": {
-    "components": 4,
+    "components": 3,
     "tokenFiles": 11,
-    "docs": 13,
+    "docs": 12,
     "schemas": 3
   },
   "components": [
@@ -56,52 +56,6 @@
           "shadow-sm",
           "shadow-xs",
           "shadow-inner"
-        ],
-        "focus": [
-          "indigo-600"
-        ]
-      }
-    },
-    {
-      "name": "Checkbox",
-      "id": "checkbox",
-      "category": "inputs",
-      "implementation": "components/checkbox/checkbox.tsx",
-      "documentation": "components/checkbox/checkbox.mdx",
-      "schema": "components/checkbox/schema.json",
-      "variants": [
-        "default",
-        "error"
-      ],
-      "sizes": [
-        "md"
-      ],
-      "states": [
-        "default",
-        "checked",
-        "indeterminate",
-        "focused",
-        "disabled",
-        "error"
-      ],
-      "tokens": {
-        "background": [
-          "background.muted"
-        ],
-        "border": [
-          "border.subtle",
-          "border.default",
-          "border.negative-strong"
-        ],
-        "action": [
-          "action.primary",
-          "action.primary-soft"
-        ],
-        "text": [
-          "text.primary",
-          "text.inverse",
-          "text.disabled",
-          "text.error"
         ],
         "focus": [
           "indigo-600"
@@ -363,16 +317,6 @@
       "implementation": "components/button/button.tsx",
       "schema": "components/button/schema.json",
       "description": "Performs an action. Four variants, three sizes, icon-only, full states."
-    },
-    {
-      "path": "components/checkbox/checkbox.mdx",
-      "title": "Checkbox",
-      "category": "component",
-      "status": "review",
-      "component": "checkbox",
-      "implementation": "components/checkbox/checkbox.tsx",
-      "schema": "components/checkbox/schema.json",
-      "description": "Native 20×20 checkbox with optional label. Selection, focus, disabled, and an error flag on one native input."
     },
     {
       "path": "components/input/input.mdx",
