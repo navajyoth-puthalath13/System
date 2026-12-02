@@ -10,7 +10,7 @@
   "modes": ["default"],
   "tokens": {
     "background": ["background.muted"],
-    "border": ["border.subtle", "border.default", "border.negative-strong"],
+    "border": ["border.strong", "border.default", "border.negative-strong"],
     "action": ["action.primary", "action.primary-soft"],
     "text": ["text.primary", "text.inverse", "text.disabled", "text.error"],
     "focus": ["indigo-600"]
