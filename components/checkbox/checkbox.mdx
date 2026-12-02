@@ -108,7 +108,7 @@ Every color is an existing semantic token — **no new tokens, no primitives con
 | Element / state | Semantic token | Resolves to |
 | --- | --- | --- |
 | Default background | `background.muted` | gray-50 |
-| Default border | `border.subtle` | gray-100 |
+| Default border | `border.strong` | gray-400 |
 | Checked / indeterminate fill | `action.primary` | sky-700 |
 | Checked / indeterminate border | `action.primary` | sky-700 |
 | Checkmark / bar | `text.inverse` | white |
@@ -122,10 +122,14 @@ Every color is an existing semantic token — **no new tokens, no primitives con
 | Disabled label | `text.disabled` | gray-400 |
 | Required asterisk | `text.error` | red-700 |
 
-> **"Gray 50" → `background.muted`**, **"Border Soft 100" → `border.subtle`**,
-> **"Action Primary" → `action.primary`**, **"Border Negative 300" → `border.negative-strong`**.
-> These are the existing semantic tokens whose primitives match the named values; no color
-> was substituted or duplicated.
+> **"Gray 50" → `background.muted`**, **"Action Primary" → `action.primary`**,
+> **"Border Negative 300" → `border.negative-strong`**. These are the existing semantic
+> tokens whose primitives match the named values; no color was substituted or duplicated.
+>
+> The unchecked border uses **`border.strong` (gray-400)** rather than the Figma's
+> "Border Soft 100" (`border.subtle`, gray-100): at 20×20 the gray-100 hairline was
+> invisible against the gray-50 fill and the page, so the resting box did not read. Both
+> are existing tokens — no new token was introduced.
 
 ---
 
@@ -135,7 +139,7 @@ Six states, all from the native control plus the `error` flag.
 
 | State | How it's produced | Fill | Border | Indicator |
 | --- | --- | --- | --- | --- |
-| **Default** (unchecked) | — | `background.muted` | `border.subtle` | none |
+| **Default** (unchecked) | — | `background.muted` | `border.strong` | none |
 | **Checked** | `checked` | `action.primary` | `action.primary` | white check |
 | **Indeterminate** | `indeterminate` | `action.primary` | `action.primary` | white bar |
 | **Focused** | keyboard focus | — | `action.primary` | + indigo-600 ring |

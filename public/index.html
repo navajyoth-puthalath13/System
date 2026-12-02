@@ -25,7 +25,6 @@
       --action-primary: #0069A8; --action-primary-hover: #00598A; --action-primary-soft: #DFF2FE;
       --text-primary: #030712; --text-secondary: #364153; --text-disabled: #99A1AF; --text-inverse: #ffffff;
       --border-strong: #99A1AF; --ds-indigo-600: #4F39F6; --background-light: #F3F4F6; --background-muted: #F9FAFB;
-      --border-subtle: #F3F4F6;
       /* Input tokens (for component demos) */
       --border-default: #E5E7EB; --border-focus: #1447E6; --text-value: #1E2939; --background-default: #FFFFFF;
       --text-error: #C10007; --text-warning: #BB4D00; --text-success: #008236;
@@ -47,7 +46,6 @@
       --action-primary: #0084D1; --action-primary-hover: #0069A8; --action-primary-soft: #052F4A;
       --text-primary: #F9FAFB; --text-secondary: #D1D5DC; --text-disabled: #4A5565; --text-inverse: #030712;
       --border-strong: #4A5565; --background-light: #101828; --background-muted: #101828;
-      --border-subtle: #1E2939;
       /* Input tokens — derived dark (mirrors src/index.css) */
       --border-default: #1E2939; --border-focus: #51A2FF; --text-value: #E5E7EB; --background-default: #030712;
       --text-error: #FF6467; --text-warning: #FFB900; --text-success: #05DF72;
@@ -429,7 +427,7 @@
     .cb { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
     .cb.is-disabled { cursor: not-allowed; }
     .cb-box { position: relative; display: inline-flex; flex: none; width: 20px; height: 20px; }
-    .cb-box input { appearance: none; -webkit-appearance: none; margin: 0; width: 20px; height: 20px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--background-muted); cursor: inherit; transition: background-color .15s ease, border-color .15s ease; }
+    .cb-box input { appearance: none; -webkit-appearance: none; margin: 0; width: 20px; height: 20px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--background-muted); cursor: inherit; transition: background-color .15s ease, border-color .15s ease; }
     .cb-box input:checked, .cb-box input:indeterminate { background: var(--action-primary); border-color: var(--action-primary); }
     .cb-box input:focus-visible { border-color: var(--action-primary); outline: 2px solid var(--ds-indigo-600); outline-offset: 4px; }
     .cb-box.is-focus input { border-color: var(--action-primary); outline: 2px solid var(--ds-indigo-600); outline-offset: 4px; } /* forced-focus demo */
@@ -1471,7 +1469,7 @@
         cb({ label: "Error", error: true }),
         cb({ label: "Disabled", disabled: true }),
       ].join("")}</div>`;
-      exampleC("States", "The six states: Default (gray-50 fill, border-subtle), Checked (primary fill + white check), Focused (primary border + indigo ring), Indeterminate (primary fill + white bar), Error (border-negative-strong, no fill), Disabled. All on one native input — selection, focus and disabled are native; only error is a flag.", statesGridC,
+      exampleC("States", "The six states: Default (gray-50 fill, border-strong), Checked (primary fill + white check), Focused (primary border + indigo ring), Indeterminate (primary fill + white bar), Error (border-negative-strong, no fill), Disabled. All on one native input — selection, focus and disabled are native; only error is a flag.", statesGridC,
         ['<Checkbox label="Default" />', '<Checkbox label="Checked" defaultChecked />', '<Checkbox label="Indeterminate" indeterminate />', '<Checkbox label="Error" error />', '<Checkbox label="Disabled" disabled />'].join("\n"));
 
       exampleC("Default", "An unchecked checkbox with a label. Click the box or the label to toggle.", cb({ label: "Subscribe to the newsletter" }),

@@ -89,7 +89,7 @@
           "background.muted"
         ],
         "border": [
-          "border.subtle",
+          "border.strong",
           "border.default",
           "border.negative-strong"
         ],

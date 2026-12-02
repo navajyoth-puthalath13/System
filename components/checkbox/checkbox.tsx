@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * @dependencies utils
  *
  * States (all from native + one `error` flag, never separate components):
- *   Default (unchecked)  bg background-muted (gray-50), border border-subtle (gray-100)
+ *   Default (unchecked)  bg background-muted (gray-50), border border-strong (gray-400)
  *   Checked              bg + border action-primary, white (text-inverse) check
  *   Indeterminate        bg + border action-primary, white horizontal bar (native .indeterminate)
  *   Focused (keyboard)   border action-primary + indigo-600 ring (2px, 4px offset)
@@ -30,7 +30,7 @@ const boxVariants = cva(
   [
     // peer so the check / dash overlays react to :checked / :indeterminate
     "peer relative shrink-0 appearance-none h-5 w-5 rounded-[6px] border border-solid cursor-pointer",
-    "bg-background-muted border-border-subtle",
+    "bg-background-muted border-border-strong",
     "transition-[background-color,border-color] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]",
     // selected — checked or indeterminate → primary fill + border
     "checked:bg-action-primary checked:border-action-primary",
