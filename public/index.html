@@ -18,7 +18,7 @@
       /* brand = action-primary (sky-700) */
       /* brand = sky-600, a lighter/brighter primary than action-primary (700) */
       --accent: #0084D1; --accent-hover: #0069A8; --accent-soft: #DFF2FE; --accent-border: #B8E6FE;
-      --electric: #E0AE00; --ghost-line: rgba(3,7,18,.17);
+      --electric: #E0AE00; --ghost-line: rgba(224,174,0,.26);
       --code-bg: #F7F7F8; --inverse: #030712; --inverse-fg: #ffffff;
       --radius: 14px; --radius-lg: 22px; --radius-pill: 999px; --maxw: 1120px;
       --display: "Hanken Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -33,7 +33,7 @@
       --fg: #fafafa; --muted: #a1a1aa; --faint: #8a8a93; --faintest: #71717a;
       --border: #262626; --border-strong: #333333;
       --accent: #38bdf8; --accent-hover: #7dd3fc; --accent-soft: #052F4A; --accent-border: #0069A8;
-      --electric: #FFD43B; --ghost-line: rgba(255,255,255,.13);
+      --electric: #FFD43B; --ghost-line: rgba(255,212,59,.17);
       --code-bg: #1c1c1c; --inverse: #fafafa; --inverse-fg: #0a0a0a;
       --grad: linear-gradient(105deg, #0e3b57 0%, #1f5f84 34%, #4a4f55 66%, #6b5a3c 100%);
       --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -12px rgba(0,0,0,.6);
@@ -79,10 +79,10 @@
     nav.pill a { padding: 8px 15px; border-radius: var(--radius-pill); font-size: 14.5px; font-weight: 500; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; transition: background .15s, color .15s; }
     nav.pill a:hover { background: var(--panel-2); color: var(--fg); }
     /* theme toggle — icon only, copied from the registry: moon (light) #F0C420, sun (dark) #FFC725 */
-    .theme-switch { position: relative; cursor: pointer; width: 54px; height: 30px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); box-shadow: var(--shadow-pill); flex: none; padding: 0; }
-    .theme-switch .knob { position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--panel); color: #F0C420; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18); transition: transform .26s cubic-bezier(.4,0,.2,1), color .32s ease; }
-    html[data-theme="dark"] .theme-switch .knob { transform: translateX(24px); color: #FFC725; }
-    .theme-switch .knob svg { width: 14px; height: 14px; }
+    .theme-switch { cursor: pointer; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: #F0C420; display: grid; place-items: center; box-shadow: var(--shadow-pill); flex: none; padding: 0; }
+    .theme-switch:hover { background: var(--panel-2); }
+    html[data-theme="dark"] .theme-switch { color: #FFC725; }
+    .theme-switch svg { width: 18px; height: 18px; }
     .hdr-right { display: flex; align-items: center; gap: 12px; }
     .m-docs { display: none; font-size: 15px; font-weight: 600; color: var(--muted); }
     .m-docs:hover { color: var(--fg); }
@@ -94,43 +94,13 @@
     .arrow { display: inline-block; font-size: .85em; opacity: .7; }
 
     /* ---------------------------------------------------------- Hero */
-    .hero { position: relative; text-align: center; padding: 72px 0 36px; }
-    .hero > *:not(.ghosts) { position: relative; z-index: 1; }
-
-    /* faded component wireframes scattered around the hero, fading to centre */
-    .ghosts { position: absolute; top: -18px; bottom: -48px; left: 50%; transform: translateX(-50%); width: 100vw; z-index: 0; pointer-events: none; overflow: hidden;
-      -webkit-mask-image: radial-gradient(ellipse 58% 74% at 50% 47%, transparent 20%, rgba(0,0,0,.22) 46%, rgba(0,0,0,.6) 70%, #000 90%);
-      mask-image: radial-gradient(ellipse 58% 74% at 50% 47%, transparent 20%, rgba(0,0,0,.22) 46%, rgba(0,0,0,.6) 70%, #000 90%); }
-    .g { position: absolute; border: 1px solid var(--ghost-line); border-radius: 10px; color: var(--ghost-line); font: 500 11.5px var(--sans); display: inline-flex; align-items: center; gap: 9px; padding: 0 13px; white-space: nowrap; }
-    .g b { height: 6px; border-radius: 3px; background: currentColor; opacity: .55; display: block; }
-    .g .sq { width: 16px; height: 16px; border: 1px solid currentColor; border-radius: 4px; flex: none; }
-    .g .rd { width: 13px; height: 13px; border: 1px solid currentColor; border-radius: 50%; flex: none; }
-    .g .tr { width: 34px; height: 18px; border: 1px solid currentColor; border-radius: 999px; flex: none; }
-    .g.btn { height: 40px; border-radius: 999px; justify-content: center; min-width: 100px; }
-    .g.inp { width: 182px; height: 44px; justify-content: space-between; }
-    .g.chk { width: 188px; height: 50px; }
-    .g.tgl { width: 172px; height: 48px; justify-content: space-between; }
-    .g.rds { width: 156px; height: 46px; gap: 16px; }
-    .g.cmd { width: 234px; height: 44px; font-family: var(--mono); font-size: 11px; }
-    .g.tar { width: 196px; height: 94px; align-items: flex-start; padding-top: 13px; }
-    .g.tabs { height: 38px; gap: 0; padding: 0; }
-    .g.tabs span { padding: 0 15px; height: 100%; display: flex; align-items: center; border-right: 1px solid var(--ghost-line); }
-    .g.tabs span:last-child { border-right: none; }
-    .g.tbl { width: 206px; height: 104px; flex-direction: column; align-items: stretch; padding: 0; }
-    .g.tbl i { height: 25%; display: flex; align-items: center; justify-content: space-between; gap: 0; padding: 0 13px; border-bottom: 1px solid var(--ghost-line); }
-    .g.tbl i:last-child { border-bottom: none; }
-    .g.tbl i b { width: 26%; }
-    .g.sel { width: 150px; height: 42px; justify-content: space-between; }
-    .g.sel em { font-style: normal; border: 5px solid transparent; border-top-color: currentColor; border-bottom: 0; opacity: .7; }
-    .g.sldr { width: 196px; height: 44px; justify-content: space-between; }
-    .g.sldr .tk { flex: 1; height: 2px; background: currentColor; opacity: .45; border-radius: 2px; margin: 0 10px; position: relative; }
-    .g.sldr .tk::after { content: ""; position: absolute; left: 42%; top: 50%; transform: translateY(-50%); width: 9px; height: 9px; border-radius: 50%; border: 1px solid currentColor; background: var(--bg); }
+    .hero { text-align: center; padding: 72px 0 36px; }
     .badge { display: inline-flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border);
       border-radius: var(--radius-pill); padding: 6px 7px 6px 7px; font-size: 13.5px; color: var(--muted); box-shadow: var(--shadow-pill); margin-bottom: 30px; }
     .badge em { font-style: normal; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); padding: 3px 10px; border-radius: var(--radius-pill); font-weight: 550; font-size: 12.5px; white-space: nowrap; flex-shrink: 0; }
     .badge .lbl { padding-right: 8px; }
-    h1 { font-family: var(--display); font-size: clamp(42px, 7.6vw, 88px); line-height: 0.97; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 24px; }
-    h1 .two { display: block; color: var(--accent); font-weight: 500; letter-spacing: -0.02em; }
+    h1 { font-family: var(--display); font-size: clamp(42px, 7.6vw, 88px); line-height: 0.97; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 24px; }
+    h1 .two { display: block; color: var(--accent); font-weight: 400; letter-spacing: -0.02em; }
     .lede { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 620px; margin: 0 auto; line-height: 1.5; }
     .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 34px 0 0; }
     .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: var(--radius-pill); font-size: 15px; font-weight: 600; padding: 13px 18px 13px 22px; cursor: pointer; border: 1px solid transparent; transition: transform .08s, background .15s, border-color .15s; }
@@ -213,7 +183,7 @@
     .tag.wait { background: var(--preview); color: var(--faint); }
     .tag.review { background: #FEF3C6; color: #BB4D00; }
     html[data-theme="dark"] .tag.review { background: #3a2a00; color: #FFB900; }
-    .qrow.scan { background: var(--panel); border-color: var(--border-strong); }
+    .qrow.scan { background: var(--panel); border-color: var(--accent-border); box-shadow: inset 3px 0 0 var(--accent); }
     .qrow.scan .tag { transform: scale(1.06); }
 
     /* staggered reveal on scroll-in */
@@ -288,32 +258,6 @@
     /* faint blueprint content */
     .mbp .cx { display: inline-flex; align-items: center; gap: 9px; color: var(--faint); font-size: 12px; font-family: var(--sans); }
     .mbp .cx .sq { width: 17px; height: 17px; border: 1.4px dashed var(--accent); border-radius: 5px; }
-    /* checkbox blueprint — wireframe square (w-hug) + labelled text (label), guides above each */
-    .mbp.cbxm { display: inline-flex; align-items: center; gap: 12px; }
-    .mbp.cbxm .sqgroup, .mbp.cbxm .labgroup { position: relative; display: flex; align-items: center; height: 22px; }
-    .mbp.cbxm .box.cbx { width: 22px; height: 22px; border: 1.4px dashed var(--accent); border-radius: 6px; padding: 0; }
-    .mbp.cbxm .wlab::before, .mbp.cbxm .wlab::after { width: 15px; }
-    .mbp.cbxm .cxtext { font: 13px var(--sans); color: var(--faint); white-space: nowrap; }
-    /* textarea height dimension — drawn down the left side */
-    .mbp .vdim { position: absolute; left: -34px; top: 2px; bottom: 2px; display: flex; align-items: center; gap: 6px; font: 10px/1 var(--mono); color: var(--faint); }
-    .mbp .vdim i { position: relative; display: block; width: 1px; height: 100%; background: var(--border-strong); }
-    .mbp .vdim i::before, .mbp .vdim i::after { content: ""; position: absolute; left: -3px; width: 7px; height: 1px; background: var(--border-strong); }
-    .mbp .vdim i::before { top: 0; } .mbp .vdim i::after { bottom: 0; }
-    /* primary / filled elements are marked with a diagonal hatch */
-    .mbp .box.hatch { background-image: repeating-linear-gradient(45deg, var(--border-strong) 0 1px, transparent 1px 7px); }
-
-    /* blueprint "assembles" when the components grid scrolls into view */
-    .cgrid.anim.in .bp-mini .box { animation: bpBoxIn .55s cubic-bezier(.2,.8,.3,1) both; animation-delay: var(--d, 0s); }
-    .cgrid.anim.in .bp-mini .h { animation: bpHandle .4s ease both; animation-delay: calc(var(--d, 0s) + .34s); }
-    .cgrid.anim.in .bp-mini .lab, .cgrid.anim.in .bp-mini .cx, .cgrid.anim.in .bp-mini .cxtext { animation: bpFade .45s ease both; animation-delay: calc(var(--d, 0s) + .28s); }
-    .cgrid.anim.in .bp-mini .wlab { animation: bpFadeO .45s ease both; animation-delay: calc(var(--d, 0s) + .44s); }
-    .cgrid.anim.in .bp-mini .anno { animation: bpFadeO .45s ease both; animation-delay: calc(var(--d, 0s) + .54s); }
-    .cgrid .ncard:nth-child(1) { --d: 0s; } .cgrid .ncard:nth-child(2) { --d: .1s; }
-    .cgrid .ncard:nth-child(3) { --d: .2s; } .cgrid .ncard:nth-child(4) { --d: .3s; }
-    @keyframes bpBoxIn { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
-    @keyframes bpHandle { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
-    @keyframes bpFade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes bpFadeO { from { opacity: 0; } to { opacity: 1; } }
 
     /* rendered components (hover) */
     .rbtn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 11px 20px; font: 600 14.5px var(--sans); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
@@ -396,10 +340,9 @@
       nav.pill { display: none; }
       .bar { grid-template-columns: 1fr auto; }
       .m-docs { display: inline-flex; }
-      .ghosts { display: none; }
       .stats { grid-template-columns: repeat(2, 1fr); }
-      .stat { padding: 26px 14px; }
-      .stat + .stat { border-left: none; }
+      .stat { padding: 26px 14px; border-left: none; }
+      .stat:nth-child(even) { border-left: 1px solid var(--border); }
       .cgrid { grid-template-columns: 1fr; }
       .gcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .step { grid-template-columns: 60px 1fr; }
@@ -460,7 +403,7 @@
           <kbd>⌘</kbd><kbd>K</kbd>
         </a>
         <a class="m-docs" href="./registry.html">Docs</a>
-        <button class="theme-switch" id="themeToggle" aria-label="Toggle light and dark" title="Toggle light / dark"><span class="knob"></span></button>
+        <button class="theme-switch" id="themeToggle" aria-label="Toggle light and dark" title="Toggle light / dark"></button>
       </div>
     </div>
   </header>
@@ -468,23 +411,6 @@
   <!-- ======================================================= Hero -->
   <div class="wrap">
     <section class="hero">
-      <div class="ghosts" aria-hidden="true">
-        <!-- organic scatter — varied depths, some bleeding off the edges, fading to centre -->
-        <div class="g inp" style="top:5%;left:-4%"><span>you@example.com</span><span class="rd"></span></div>
-        <div class="g rds" style="top:19%;left:12%"><span class="rd"></span>sm<span class="rd"></span>md<span class="rd"></span>lg</div>
-        <div class="g tgl" style="top:33%;left:-3%">Notifications<span class="tr"></span></div>
-        <div class="g sel" style="top:33%;left:22%">Medium<em></em></div>
-        <div class="g tabs" style="top:50%;left:3%"><span>Overview</span><span>Activity</span><span>Settings</span></div>
-        <div class="g btn" style="top:66%;left:16%">Get started</div>
-        <div class="g tbl" style="top:80%;left:-3%"><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i></div>
-        <div class="g sldr" style="top:91%;left:11%">60%<span class="tk"></span></div>
-        <div class="g sldr" style="top:8%;right:4%">Volume<span class="tk"></span>50%</div>
-        <div class="g cmd" style="top:9%;right:-3%">$ npx shadcn@latest add</div>
-        <div class="g chk" style="top:26%;right:4%"><span class="sq"></span>Accessible by default</div>
-        <div class="g btn" style="top:42%;right:15%">Browse</div>
-        <div class="g tar" style="top:58%;right:-4%">Add your message…</div>
-        <div class="g inp" style="top:83%;right:3%"><span>Search components…</span><span class="rd"></span></div>
-      </div>
       <div class="badge"><em>Open source</em><span class="lbl">Component library for AI interactions</span></div>
       <h1>Build better<span class="two">interfaces for AI.</span></h1>
       <p class="lede">System is a React component library for reusable web interfaces, with components, design tokens and documentation. Install directly from the registry and validate components with Storybook.</p>
@@ -553,12 +479,12 @@
     <section class="block" id="components">
       <div class="cgrid">
         <!-- Button -->
-        <a class="ncard" href="./registry.html#button" aria-label="Button component">
+        <a class="ncard" href="./registry.html" aria-label="Button component">
           <div class="nprev">
             <div class="bp-mini">
               <div class="mbp">
                 <span class="wlab">w-hug</span>
-                <div class="box hatch" style="width:150px;height:46px">
+                <div class="box" style="width:150px;height:46px">
                   <span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>
                   <span class="lab">Get started</span>
                 </div>
@@ -571,21 +497,16 @@
         </a>
 
         <!-- Checkbox -->
-        <a class="ncard" href="./registry.html#checkbox" aria-label="Checkbox component">
+        <a class="ncard" href="./registry.html" aria-label="Checkbox component">
           <div class="nprev">
             <div class="bp-mini">
-              <div class="mbp cbxm">
-                <div class="sqgroup">
-                  <span class="wlab">w-hug</span>
-                  <div class="box cbx">
-                    <span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>
-                  </div>
-                  <span class="anno">box 20 · r 6</span>
+              <div class="mbp">
+                <span class="wlab">w-hug</span>
+                <div class="box" style="width:188px;height:46px">
+                  <span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>
+                  <span class="cx"><span class="sq"></span> Accessible by default</span>
                 </div>
-                <div class="labgroup">
-                  <span class="wlab">label</span>
-                  <span class="cxtext">Accessible by default</span>
-                </div>
+                <span class="anno">box 20 · r 6 · gap 12</span>
               </div>
             </div>
             <div class="comp-mini">
@@ -596,7 +517,7 @@
         </a>
 
         <!-- Input -->
-        <a class="ncard" href="./registry.html#input" aria-label="Input component">
+        <a class="ncard" href="./registry.html" aria-label="Input component">
           <div class="nprev">
             <div class="bp-mini">
               <div class="mbp">
@@ -614,14 +535,13 @@
         </a>
 
         <!-- Textarea -->
-        <a class="ncard" href="./registry.html#textarea" aria-label="Textarea component">
+        <a class="ncard" href="./registry.html" aria-label="Textarea component">
           <div class="nprev">
             <div class="bp-mini">
               <div class="mbp">
                 <span class="wlab">w-full</span>
                 <div class="box" style="width:210px;height:84px;align-items:start;justify-items:start;padding-top:11px">
                   <span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>
-                  <span class="vdim">96<i></i></span>
                   <span class="lab">Add your message...</span>
                 </div>
                 <span class="anno">min-h 96 · px 16 · r 8</span>
@@ -684,7 +604,7 @@ Components use design tokens — <span class="mut">avoid hard-coded colors.</spa
             <span class="mark"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.5" fill="none" stroke-width="1.6" opacity="0.5"/><g fill="none" stroke-width="2.4" stroke-linecap="round"><line x1="20" y1="16" x2="26.5" y2="16"/><line x1="18.83" y1="18.83" x2="23.42" y2="23.42"/><line x1="16" y1="20" x2="16" y2="26.5"/><line x1="13.17" y1="18.83" x2="8.58" y2="23.42"/><line x1="12" y1="16" x2="5.5" y2="16"/><line x1="13.17" y1="13.17" x2="8.58" y2="8.58"/><line x1="16" y1="12" x2="16" y2="5.5"/><line x1="18.83" y1="13.17" x2="23.42" y2="8.58"/></g></svg></span>
             <b>System</b>
           </a>
-          <p>Thoughtful components. Consistent interfaces.</p>
+          <p>A component library + token registry for considered, consistent interfaces.</p>
         </div>
         <div class="fends">
           <a href="https://navajyoth.com/" target="_blank" rel="noopener">Built by Navajyoth Puthalath <span class="arrow">↗</span></a>
@@ -741,11 +661,10 @@ Components use design tokens — <span class="mut">avoid hard-coded colors.</spa
     const saved = localStorage.getItem("system-theme");
     if (saved) root.dataset.theme = saved;
     const tgl = document.getElementById("themeToggle");
-    const knob = tgl.querySelector(".knob");
-    // Switch knob shows the current mode: sun in light, moon in dark; it slides on toggle.
+    // Light mode shows the moon (switch to dark); dark mode shows the sun. Matches the registry.
     const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>';
     const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
-    const syncIcon = () => { knob.innerHTML = root.dataset.theme === "dark" ? moon : sun; };
+    const syncIcon = () => { tgl.innerHTML = root.dataset.theme === "dark" ? sun : moon; };
     syncIcon();
     tgl.addEventListener("click", () => {
       root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
@@ -836,26 +755,6 @@ Components use design tokens — <span class="mut">avoid hard-coded colors.</spa
         });
       }, { threshold: 0.28 });
       io.observe(sess);
-    })();
-
-    // Component blueprints — "assemble" (draw in) when the grid scrolls into view
-    (function () {
-      const grid = document.querySelector(".cgrid");
-      if (!grid) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-      grid.classList.add("anim");
-      let done = false;
-      const reveal = () => { if (!done) { done = true; grid.classList.add("in"); } };
-      const io = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) { reveal(); io.disconnect(); }
-      }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
-      io.observe(grid);
-      // if it is already in view on load, or anything goes wrong, never leave it hidden
-      requestAnimationFrame(() => {
-        const r = grid.getBoundingClientRect();
-        if (r.top < innerHeight * 0.9 && r.bottom > 0) reveal();
-      });
-      setTimeout(reveal, 4000);
     })();
   </script>
 </body>
