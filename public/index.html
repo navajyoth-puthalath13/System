@@ -642,7 +642,7 @@
         <div class="left">
           <span class="kicker">Install</span>
           <h2>Bring System into your project.</h2>
-          <p>Add design tokens, install individual components, or connect your coding assistant to the System registry.</p>
+          <p>Install design tokens, add individual components, or give your coding assistant access to the System registry.</p>
           <div class="cta" style="justify-content:flex-start;margin-top:0">
             <a class="btn btn-blue" href="./registry.html">Read the setup guide</a>
             <a class="btn btn-github" href="https://github.com/navajyoth-puthalath13/System" target="_blank" rel="noopener" title="Star on GitHub"><svg class="gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.2 3.44 9.6 8.2 11.16.6.1.82-.25.82-.56v-2c-3.34.72-4.04-1.57-4.04-1.57-.55-1.37-1.33-1.74-1.33-1.74-1.09-.73.08-.72.08-.72 1.2.08 1.84 1.21 1.84 1.21 1.07 1.8 2.8 1.28 3.49.98.1-.76.42-1.28.76-1.57-2.67-.3-5.47-1.3-5.47-5.8 0-1.28.47-2.33 1.24-3.15-.13-.3-.54-1.5.11-3.14 0 0 1.01-.32 3.3 1.2a11.6 11.6 0 0 1 6 0c2.29-1.52 3.3-1.2 3.3-1.2.65 1.64.24 2.84.12 3.14.77.82 1.23 1.87 1.23 3.15 0 4.51-2.8 5.5-5.48 5.79.43.36.81 1.09.81 2.2v3.26c0 .31.21.67.82.56A12.01 12.01 0 0 0 24 12.29C24 5.78 18.63.5 12 .5z"/></svg> GitHub <span class="div"></span><span class="star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg> 2</span></a>
@@ -656,19 +656,28 @@
             <pre><span class="ac">npx</span> shadcn@latest add http://localhost:5178/registry/tokens.json</pre>
           </div>
           <div class="icard">
-            <div class="ih"><span class="t">Install any component</span>
+            <div class="ih"><span class="t">Install individual components</span>
               <button class="copy" data-copy="npx shadcn@latest add http://localhost:5178/registry/button.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg> Copy</button>
             </div>
             <pre><span class="ac">npx</span> shadcn@latest add http://localhost:5178/registry/button.json</pre>
           </div>
           <div class="icard">
-            <div class="ih"><span class="t">Give your agent the instructions</span>
-              <button class="copy" data-copy="Use the System registry for UI. Add the theme once: npx shadcn@latest add http://localhost:5178/registry/tokens.json  Add components with: npx shadcn@latest add http://localhost:5178/registry/<name>.json  Components use design tokens — avoid hard-coded colors."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg> Copy</button>
+            <div class="ih"><span class="t">Instructions for your coding assistant</span>
+              <button class="copy" data-copy="Use the System registry for UI components.
+Registry: http://localhost:5178
+
+Install the theme once using the tokens.json registry.
+Install components using their respective registry URLs.
+Reuse System components and design tokens.
+Follow existing component patterns and avoid hard-coded colors."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg> Copy</button>
             </div>
-            <pre>Use the <span class="ac">System</span> registry for UI.
-Add the theme once: npx shadcn@latest add .../tokens.json
-Add components with: npx shadcn@latest add .../<span class="mut">&lt;name&gt;</span>.json
-Components use design tokens — <span class="mut">avoid hard-coded colors.</span></pre>
+            <pre>Use the <span class="ac">System</span> registry for UI components.
+Registry: <span class="ac">http://localhost:5178</span>
+
+Install the theme once using the <span class="mut">tokens.json</span> registry.
+Install components using their respective registry URLs.
+Reuse System components and design tokens.
+Follow existing component patterns — <span class="mut">avoid hard-coded colors.</span></pre>
           </div>
         </div>
       </div>
@@ -736,6 +745,21 @@ Components use design tokens — <span class="mut">avoid hard-coded colors.</spa
   <div class="toast" id="toast">Copied</div>
 
   <script>
+    // Point any hardcoded install URLs at the current origin, so the shown command is
+    // correct on localhost AND on the deployed domain (e.g. Vercel). Rewrites both the
+    // visible command text and the copy-button payloads.
+    (function () {
+      const DEV = "http://localhost:5178";
+      const origin = location.origin;
+      if (origin === DEV) return;
+      document.querySelectorAll(".cmd, pre, footer").forEach((el) => {
+        if (el.innerHTML.includes("localhost:5178")) el.innerHTML = el.innerHTML.replaceAll(DEV, origin);
+      });
+      document.querySelectorAll("[data-copy]").forEach((el) => {
+        if (el.dataset.copy.includes("localhost:5178")) el.dataset.copy = el.dataset.copy.replaceAll(DEV, origin);
+      });
+    })();
+
     // Theme toggle (persisted)
     const root = document.documentElement;
     const saved = localStorage.getItem("system-theme");
