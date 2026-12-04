@@ -33,6 +33,21 @@ scale) · Icons (Lucide, 16 → 48) · Spacing (4px base) · Elevation (shadow l
 **Components** — Button (`components/button/`): four variants, three sizes, icon-only, and
 full interaction states (hover, focus, pressed, disabled).
 
+## 🛠️ Tech Stack
+
+- **React 19** — UI library
+- **TypeScript** — Type safety
+- **Tailwind CSS 4** — Utility styling, driven entirely by the design tokens
+- **class-variance-authority (CVA)** — Type-safe component variants
+- **clsx + tailwind-merge** — The `cn` helper for conflict-free class composition
+- **Lucide** — Icon set (16 → 48)
+- **Vite** — Build tool & dev server
+- **shadcn registry** — Distribution format & component architecture
+- **Storybook** — Component & token workshop (deployed on Chromatic)
+
+> Accessibility comes from native HTML elements and ARIA, not a primitives
+> library — the components ship no Radix or other runtime UI dependency.
+
 ## Installation
 
 Add the Button (with its token dependencies) to any React + Tailwind app:
